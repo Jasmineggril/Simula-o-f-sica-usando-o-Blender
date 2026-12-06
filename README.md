@@ -88,6 +88,18 @@ blender --background --python 03_CODIGO/blender/blender_carrossel.py -- --simula
 | Escorregador (26,6°, μ = 0,3) | a = 1,76 m/s², desce em 1,6 s | a caixa desce sozinha (tg θ = 0,5 > μ) |
 | Boliche (rampa de 1,65 m) | v ≈ 4,8 m/s no pé da rampa | a bola rola pela pista e derruba vários pinos |
 
+## Créditos e participação dos integrantes
+
+Todos os integrantes participaram da pesquisa, da revisão do material e da preparação da apresentação.
+
+| Integrante | Contribuições registradas | Parte na apresentação |
+|---|---|---|
+| Estevão Souza Araújo | revisão do conteúdo e ensaio da apresentação | abertura, o Blender, Física no Blender e parque de diversões (≈ 20 min) |
+| Francisco Daniel Bento dos Santos | estrutura e design originais dos slides, primeiros slides sobre o Blender e os filmes, imagem de capa do parque e GIF do boliche | leis de Newton, queda livre e lançamento oblíquo com o simulador (≈ 17 min) |
+| Jasmine de Sá Araujo | pesquisa complementar de fontes, organização da entrega e repositório no GitHub | colisões, boliche no Blender, métodos numéricos, código e resultados (≈ 17 min) |
+
+Limites, síntese e perguntas ficam com os três (≈ 6 min).
+
 ## Referências principais
 
 A bibliografia completa, no formato ABNT, está no fim da apostila e do relatório (`01_PARTE_ESCRITA/`) e nos slides 18 e 19.
@@ -100,4 +112,4 @@ A bibliografia completa, no formato ABNT, está no fim da apostila e do relatór
 - Vu, V. [*How to bake simulations in Blender before a render farm*](https://irendering.net/bake-simulations-blender-render-farm/). iRender, 2026.
 - Pesquisa complementar do grupo: [Tekriss](https://blender.tekriss.com/blender-4-physics-simulation-deep-dive-mastering-rigid-body-soft-body-cloth-fluid-dynamics/), [Marvelous Designer](https://www.marvelousdesigner.com/explore/guide/3d-cloth-simulation-physics-engines-2026), [Skills.rest](https://skills.rest/skill/blender-simulation-el4cteo), [LearnBlender](https://learn-blender.org/manual).
 
-A imagem de capa (cena de parque modelada no Blender) e o GIF do boliche fazem parte do material original do grupo. Os pôsteres de filmes são usados apenas para fins acadêmicos de ilustração.
+A imagem de capa (cena de parque modelada no Blender) e o GIF do boliche fazem parte do material original do grupo, produzido por Francisco Daniel Bento dos Santos. Os pôsteres de filmes são usados apenas para fins acadêmicos de ilustração.

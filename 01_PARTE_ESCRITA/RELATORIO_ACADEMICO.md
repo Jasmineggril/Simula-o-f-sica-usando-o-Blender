@@ -119,6 +119,18 @@ No carrossel, a força radial cresce linearmente com r e com o quadrado de ω: d
 
 Os quatro artefatos desenvolvidos mostram o caminho completo de um estudo computacional em Física: modelo teórico, implementação, comparação com a solução analítica e discussão dos limites. As simulações reproduziram as previsões teóricas com o erro esperado para o método numérico, e a cena do Blender aplica as mesmas leis a um sistema com muitos corpos, em que não existe solução analítica simples. Todo o código está disponível no repositório do grupo e pode ser executado e modificado.
 
+## Participação dos integrantes
+
+Todos os integrantes participaram da pesquisa, da revisão do material e da preparação da apresentação.
+
+| Integrante | Contribuições registradas | Parte na apresentação |
+|---|---|---|
+| Estevão Souza Araújo | revisão do conteúdo e ensaio da apresentação | abertura, o Blender, Física no Blender e parque de diversões (≈ 20 min) |
+| Francisco Daniel Bento dos Santos | estrutura e design originais dos slides, primeiros slides sobre o Blender e os filmes, imagem de capa do parque e GIF do boliche | leis de Newton, queda livre e lançamento oblíquo com o simulador (≈ 17 min) |
+| Jasmine de Sá Araujo | pesquisa complementar de fontes, organização da entrega e repositório no GitHub | colisões, boliche no Blender, métodos numéricos, código e resultados (≈ 17 min) |
+
+Limites, síntese e perguntas ficam com os três (≈ 6 min).
+
 ## Referências
 
 ### Documentação oficial e livros
