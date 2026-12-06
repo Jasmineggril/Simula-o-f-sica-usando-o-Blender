@@ -90,11 +90,9 @@ blender --background --python 03_CODIGO/blender/blender_carrossel.py -- --simula
 
 ## Créditos e participação dos integrantes
 
-Todos os integrantes participaram da pesquisa, da revisão do material e da preparação da apresentação.
-
 | Integrante | Contribuições registradas | Parte na apresentação |
 |---|---|---|
-| Estevão Souza Araújo | revisão do conteúdo e ensaio da apresentação | abertura, o Blender, Física no Blender e parque de diversões (≈ 20 min) |
+| Estevão Souza Araújo | apresentação | abertura, o Blender, Física no Blender e parque de diversões (≈ 20 min) |
 | Francisco Daniel Bento dos Santos | estrutura e design originais dos slides, primeiros slides sobre o Blender e os filmes, imagem de capa do parque e GIF do boliche | leis de Newton, queda livre e lançamento oblíquo com o simulador (≈ 17 min) |
 | Jasmine de Sá Araujo | pesquisa complementar de fontes, organização da entrega e repositório no GitHub | colisões, boliche no Blender, métodos numéricos, código e resultados (≈ 17 min) |
 
