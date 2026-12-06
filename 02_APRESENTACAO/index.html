@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="description" content="Apresentação acadêmica de Física com simulações no Blender.">
+  <title>Simulação física usando o Blender — Seminário de Física</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#slide-1" aria-label="Ir para a capa">
+      <span class="brand-mark" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Blender_logo_no_text.svg" alt=""></span>
+      <span>Apresentação<span class="brand-muted">. Física</span></span>
+    </a>
+    <nav class="page-nav" aria-label="Navegação da apresentação">
+      <button class="nav-link is-active" data-go="0" aria-current="page">Capa</button>
+    </nav>
+    <div class="topbar-meta"><span class="status-dot"></span> Apresentação</div>
+  </header>
+
+  <main class="presentation" aria-live="polite">
+    <section class="slide slide-cover is-active" id="slide-1" aria-label="Capa">
+      <div class="cover-frame">
+        <div class="eyebrow"><span class="eyebrow-line"></span> UnDF · SEMINÁRIO DE FÍSICA · 07/12/2026 · 9H</div>
+        <div class="cover-copy">
+          <h1>Blender:</h1>
+          <p>Simulação física usando o Blender</p>
+        </div>
+        <figure class="cover-media">
+          <img src="assets/images/Img_capa.png" alt="Ambiente tridimensional com praça, parque infantil e paisagismo modelados no Blender">
+        </figure>
+        <div class="cover-bottom">
+          <div class="cover-rule"></div>
+          <p class="placeholder-label">ESTEVÃO SOUZA ARAÚJO · FRANCISCO DANIEL BENTO DOS SANTOS · JASMINE DE SÁ ARAUJO</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide-content" id="slide-2" aria-label="O que é o Blender?" hidden>
+      <div class="section-heading">
+        <span class="section-index">02 / 18</span>
+        <span class="section-kicker">O QUE É?</span>
+      </div>
+      <article class="blender-overview">
+        <div class="blender-copy">
+          <h1>O que é o Blender?</h1>
+          <p>
+            O Blender é um software gratuito e de código aberto para criação de conteúdos tridimensionais.
+          </p>
+          <p>
+            Ele reúne ferramentas para modelagem, animação, simulação, renderização,
+            composição e edição de vídeo em um único ambiente.
+          </p>
+          <p class="blender-context">
+            Nesta apresentação, o programa será utilizado para representar objetos e fenômenos físicos
+            por meio de cenas tridimensionais.
+          </p>
+        </div>
+        <figure class="blender-media" aria-label="Simulação de boliche no Blender">
+          <img src="assets/videos/boliche1.gif" alt="GIF da simulação de boliche realizada no Blender">
+        </figure>
+      </article>
+      <div class="slide-footer"><span>FÍSICA · SIMULAÇÕES</span><span>02</span></div>
+    </section>
+
+    <section class="slide slide-feature" id="slide-3" aria-label="Diferenciais do Blender" hidden>
+      <div class="section-heading">
+        <span class="section-index">03 / 18</span>
+        <span class="section-kicker">DIFERENCIAIS</span>
+      </div>
+      <div class="feature-content">
+        <h1>O que diferencia o Blender?</h1>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-number">01</span>
+            <h2>Livre e de código aberto</h2>
+            <p>Seu uso não exige pagamento de licença; o código pode ser estudado, modificado e redistribuído conforme a GPL.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number">02</span>
+            <h2>Fluxo integrado</h2>
+            <p>Modelagem, animação, simulação, renderização, composição e edição de vídeo estão reunidas no mesmo programa.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number">03</span>
+            <h2>Flexível e multiplataforma</h2>
+            <p>Funciona em Windows, macOS e Linux, e permite personalizar tarefas com scripts em Python.</p>
+          </article>
+        </div>
+        <p class="feature-note">Esses diferenciais não significam superioridade em todos os cenários: a escolha também depende das ferramentas especializadas e do fluxo de trabalho de cada equipe.</p>
+      </div>
+      <div class="slide-footer"><span>BLENDER · DIFERENCIAIS</span><span>03</span></div>
+    </section>
+
+    <section class="slide slide-feature" id="slide-4" aria-label="Animações produzidas com Blender" hidden>
+      <div class="section-heading">
+        <span class="section-index">04 / 18</span>
+        <span class="section-kicker">PRODUÇÕES</span>
+      </div>
+      <div class="feature-content">
+        <h1>Animações produzidas com Blender</h1>
+        <div class="feature-grid">
+          <article class="feature-card feature-card-poster">
+            <a class="feature-poster-link" href="https://flowthemovie.com/" target="_blank" rel="noopener noreferrer" aria-label="Flow (2024) — abrir o site oficial do filme" aria-describedby="flow-poster-details">
+              <img class="feature-poster-backdrop" src="assets/images/Flow_movie_poster.jpg" alt="" aria-hidden="true">
+              <img class="feature-poster-artwork" src="assets/images/Flow_movie_poster.jpg" alt="Cartaz do filme Flow, com um gato preto em meio à água e a outros animais">
+              <span class="feature-poster-info">
+                <strong>Flow</strong>
+                <small>Filme de animação · 2024 ↗</small>
+              </span>
+              <span class="feature-poster-details" id="flow-poster-details">
+                <strong>Como foi produzido</strong>
+                <span>Flow foi animado inteiramente no Blender. Zilbalodis escolheu o EEVEE por renderizar em tempo real. Scripts e complementos ajudaram a equipe a criar cenários e efeitos de água.</span>
+              </span>
+            </a>
+          </article>
+          <article class="feature-card feature-card-poster">
+            <a class="feature-poster-link" href="https://beforesandafters.com/2019/11/30/how-the-i-lost-my-body-filmmakers-used-blender-to-create-their-startling-animated-feature/" target="_blank" rel="noopener noreferrer" aria-label="J’ai perdu mon corps — abrir artigo sobre o uso do Blender no filme" aria-describedby="jai-perdu-mon-corps-details">
+              <img class="feature-poster-backdrop" src="assets/images/I_Lost_My_Body.jpg" alt="" aria-hidden="true">
+              <img class="feature-poster-artwork" src="assets/images/I_Lost_My_Body.jpg" alt="Cartaz do filme J’ai perdu mon corps, com os personagens diante de um fundo vermelho">
+              <span class="feature-poster-info">
+                <strong>J’ai perdu mon corps</strong>
+                <small>Filme de animação · 2019 ↗</small>
+              </span>
+              <span class="feature-poster-details" id="jai-perdu-mon-corps-details">
+                <strong>Como foi produzido</strong>
+                <span>Clapin considerava a animação 2D tradicional lenta e trabalhosa. A equipe animou personagens e cenários em 3D e usou o Grease Pencil para desenhar sobre as cenas, vinculando os traços aos objetos e facilitando correções e movimentos de câmera.</span>
+              </span>
+            </a>
+          </article>
+          <article class="feature-card feature-card-poster">
+            <a class="feature-poster-link" href="https://beforesandafters.com/2024/01/10/giving-spider-man-across-the-spider-verse-that-crucial-hand-made-quality/" target="_blank" rel="noopener noreferrer" aria-label="Spider-Man: Across the Spider-Verse — abrir artigo sobre o uso do Blender no filme" aria-describedby="spider-verse-details">
+              <img class="feature-poster-backdrop" src="assets/images/Spider-Man-_Across_the_Spider-Verse_poster.jpg" alt="" aria-hidden="true">
+              <img class="feature-poster-artwork" src="assets/images/Spider-Man-_Across_the_Spider-Verse_poster.jpg" alt="Cartaz do filme Spider-Man: Across the Spider-Verse, com Miles Morales em primeiro plano">
+              <span class="feature-poster-info">
+                <strong>Spider-Man: Across the Spider-Verse</strong>
+                <small>Filme de animação · 2023 ↗</small>
+              </span>
+              <span class="feature-poster-details" id="spider-verse-details">
+                <strong>Como foi produzido</strong>
+                <span>Artistas usaram o Blender para desenhar linhas à mão em quadros-chave. Esses traços foram combinados às linhas procedurais de Houdini, contribuindo para o acabamento artesanal do visual 3D. A reportagem confirma esse uso no traçado, não a modelagem dos personagens.</span>
+              </span>
+            </a>
+          </article>
+        </div>
+        <p class="feature-note">As fontes no último slide detalham as técnicas usadas em cada produção.</p>
+      </div>
+      <div class="slide-footer"><span>ANIMAÇÃO 3D · EXEMPLOS</span><span>04</span></div>
+    </section>
+
+    <section class="slide slide-feature" id="slide-5" aria-label="Introdução à Física no Blender" hidden>
+      <div class="section-heading">
+        <span class="section-index">05 / 18</span>
+        <span class="section-kicker">FÍSICA NO BLENDER</span>
+      </div>
+      <div class="feature-content">
+        <h1>Introdução à Física no Blender</h1>
+        <div class="feature-grid physics-grid">
+          <article class="feature-card">
+            <span class="feature-number">RECURSOS NATIVOS</span>
+            <h2>Simulações integradas</h2>
+            <p>O Blender oferece sistemas para corpos rígidos, tecidos, fluidos e partículas. Eles permitem configurar propriedades e observar a evolução da cena; os resultados dependem do modelo físico e dos parâmetros adotados.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number">SCRIPTS EM PYTHON</span>
+            <h2>Automação e controle</h2>
+            <p>A API Python (<code>bpy</code>) dá acesso a dados e funções do Blender para configurar objetos e automatizar tarefas. Isso facilita repetir testes e variar parâmetros, mas não dispensa definir e validar o modelo físico.</p>
+          </article>
+        </div>
+        <p class="feature-note">Recursos nativos e scripts podem ser combinados; a escolha depende da pergunta física e do controle necessário.</p>
+      </div>
+      <div class="slide-footer"><span>FÍSICA · FERRAMENTAS</span><span>05</span></div>
+    </section>
+
+    <section class="slide slide-feature" id="slide-6" aria-label="Gravidade e Rigid Body no Blender" hidden>
+      <div class="section-heading">
+        <span class="section-index">06 / 18</span>
+        <span class="section-kicker">GRAVIDADE · CORPOS RÍGIDOS</span>
+      </div>
+      <div class="feature-content">
+        <h1>Gravidade e Rigid Body no Blender</h1>
+        <div class="feature-grid physics-grid">
+          <article class="feature-card">
+            <span class="feature-number">GRAVIDADE DA CENA</span>
+            <h2>Aceleração global</h2>
+            <p>A gravidade é configurada na cena e atua nos sistemas físicos compatíveis. No Blender 3.0, o padrão é −9,81 m/s² no eixo Z; direção e intensidade podem ser ajustadas.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number">RIGID BODY</span>
+            <h2>Colisões entre corpos</h2>
+            <p>O sistema simula objetos rígidos em interação. Corpos <em>Active</em> são movidos pela simulação; corpos <em>Passive</em> permanecem estáticos ou seguem animação, servindo como superfícies de colisão.</p>
+          </article>
+        </div>
+        <p class="feature-note">Passos de simulação e iterações do solver influenciam a precisão e a estabilidade do resultado.</p>
+      </div>
+      <div class="slide-footer"><span>FÍSICA · GRAVIDADE E COLISÕES</span><span>06</span></div>
+    </section>
+
+    <section class="slide slide-feature" id="slide-7" aria-label="Fluidos, tecido e campos de força" hidden>
+      <div class="section-heading">
+        <span class="section-index">07 / 18</span>
+        <span class="section-kicker">OUTRAS SIMULAÇÕES</span>
+      </div>
+      <div class="feature-content">
+        <h1>Fluidos, tecido e campos de força</h1>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-number">01 · FLUIDOS</span>
+            <h2>Domínio e fluxo</h2>
+            <p>O <em>Domain</em> delimita o volume calculado. Objetos <em>Flow</em> emitem líquido ou gás; <em>Effectors</em> permitem interações com objetos da cena.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number">02 · TECIDO</span>
+            <h2>Malha deformável</h2>
+            <p>A simulação trata uma malha como tecido. Massa, rigidez, amortecimento, colisões e forças externas, como o vento, afetam suas dobras e movimentos.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number">03 · CAMPOS DE FORÇA</span>
+            <h2>Influências externas</h2>
+            <p>Campos como <em>Force</em>, <em>Wind</em> e <em>Vortex</em> influenciam sistemas compatíveis, incluindo partículas, tecido e corpos rígidos. O efeito depende do tipo e dos pesos definidos.</p>
+          </article>
+        </div>
+        <p class="feature-note">Esses sistemas são modelos computacionais; os resultados dependem das configurações e das condições da cena.</p>
+      </div>
+      <div class="slide-footer"><span>FÍSICA · OUTRAS SIMULAÇÕES</span><span>07</span></div>
+    </section>
+
+<section class="slide slide-feature slide-extended" id="slide-8" aria-label="Leis de Newton" data-nav-title="Leis de Newton" hidden>
+<div class="section-heading"><span class="section-index">08 / 18</span><span class="section-kicker">MODELO MECÂNICO</span></div>
+<div class="feature-content"><h1>Da força à aceleração</h1><div class="feature-grid physics-explained"><article class="feature-card"><span class="feature-number">01</span><h2>Primeira lei — inércia</h2><p>Na ausência de força resultante, a velocidade permanece constante. Ex.: a bola de boliche continua rolando na pista quase sem perder velocidade, porque o atrito é pequeno.</p></article>
+<article class="feature-card"><span class="feature-number">02</span><h2>Segunda lei — dinâmica</h2><p>ΣF = m·a. Ex.: uma força resultante de 30 N sobre a bola de 6,35 kg produz a ≈ 4,7 m/s². No Blender, a massa de cada corpo rígido entra nessa conta.</p></article>
+<article class="feature-card"><span class="feature-number">03</span><h2>Terceira lei — interação</h2><p>Em uma interação, as forças entre dois corpos têm mesma intensidade e sentidos opostos. A bola empurra o pino, e o pino empurra a bola de volta, freando-a.</p></article></div>
+<p class="feature-note">Em SI: força em newtons (N), massa em quilogramas (kg), aceleração em m/s². A força de contato pode ser calculada numericamente pelo motor de física.</p></div>
+<div class="slide-footer"><span>FÍSICA · FUNDAMENTAÇÃO E APLICAÇÕES</span><span>08</span></div></section>
+<section class="slide slide-feature slide-extended" id="slide-9" aria-label="Queda livre" data-nav-title="Queda livre" hidden>
+<div class="section-heading"><span class="section-index">09 / 18</span><span class="section-kicker">GRAVIDADE</span></div>
+<div class="feature-content"><h1>Modelo ideal de queda livre</h1><div class="feature-grid physics-explained"><article class="feature-card"><span class="feature-number">01</span><h2>Aceleração constante</h2><p>aᵧ = −g, com eixo vertical positivo para cima; perto da superfície, g ≈ 9,81 m/s². No Blender o eixo vertical é Z: gravidade (0, 0, −9,81).</p></article>
+<article class="feature-card"><span class="feature-number">02</span><h2>Posição vertical</h2><p>y(t) = y₀ + v₀ᵧt − (g·t²)/2. Ex.: partindo do repouso, em t = 2 s o corpo cai ½·9,81·2² ≈ 19,6 m.</p></article>
+<article class="feature-card"><span class="feature-number">03</span><h2>Velocidade vertical</h2><p>vᵧ(t) = v₀ᵧ − g·t. Ex.: após 2 s de queda a partir do repouso, |vᵧ| ≈ 19,6 m/s (≈ 71 km/h).</p></article></div>
+<p class="feature-note">Hipóteses: gravidade uniforme, referencial inercial e resistência do ar desprezada. Com resistência do ar, as equações mudam.</p></div>
+<div class="slide-footer"><span>FÍSICA · FUNDAMENTAÇÃO E APLICAÇÕES</span><span>09</span></div></section>
+<section class="slide slide-feature slide-extended" id="slide-10" aria-label="Lançamento oblíquo" data-nav-title="Lançamento oblíquo" hidden>
+<div class="section-heading"><span class="section-index">10 / 18</span><span class="section-kicker">TRAJETÓRIAS</span></div>
+<div class="feature-content"><h1>Movimento em duas dimensões</h1><div class="feature-grid physics-explained"><article class="feature-card"><span class="feature-number">01</span><h2>Componente horizontal</h2><p>v₀ₓ = v₀·cos(θ); x(t) = x₀ + v₀ₓt. Sem atrito do ar, nada acelera o corpo na horizontal: movimento uniforme.</p></article>
+<article class="feature-card"><span class="feature-number">02</span><h2>Componente vertical</h2><p>v₀ᵧ = v₀·sen(θ); y(t) = y₀ + v₀ᵧt − g·t²/2. Altura máxima: H = v₀²·sen²(θ)/(2g).</p></article>
+<article class="feature-card"><span class="feature-number">03</span><h2>Alcance ideal</h2><p>Mesma altura de saída e chegada: R = v₀²·sen(2θ)/g. Ex.: v₀ = 20 m/s e θ = 45° → R ≈ 40,8 m, H ≈ 10,2 m e T ≈ 2,88 s.</p></article></div>
+<p class="feature-note">A trajetória é parabólica no modelo ideal. No demonstrador interativo, altere velocidade, ângulo e gravidade e compare o alcance previsto.</p></div>
+<div class="slide-footer"><span>FÍSICA · FUNDAMENTAÇÃO E APLICAÇÕES</span><span>10</span></div></section>
+<section class="slide slide-feature slide-extended" id="slide-11" aria-label="Colisões" data-nav-title="Colisões" hidden>
+<div class="section-heading"><span class="section-index">11 / 18</span><span class="section-kicker">QUANTIDADE DE MOVIMENTO</span></div>
+<div class="feature-content"><h1>O que acontece no impacto?</h1><div class="feature-grid physics-explained"><article class="feature-card"><span class="feature-number">01</span><h2>Momento linear</h2><p>p = m·v; em um sistema isolado, a quantidade de movimento total se conserva. Ex.: bola de 6,35 kg a 8 m/s → p ≈ 50,8 kg·m/s.</p></article>
+<article class="feature-card"><span class="feature-number">02</span><h2>Impulso</h2><p>J = Δp = Fₘₑ́d·Δt. O impulso explica mudanças rápidas na velocidade durante uma colisão.</p></article>
+<article class="feature-card"><span class="feature-number">03</span><h2>Restituição</h2><p>O coeficiente e caracteriza a velocidade relativa de separação em relação à aproximação ao longo da normal.</p></article></div>
+<p class="feature-note">Colisões dissipativas não conservam toda a energia cinética. Fricção, rotação e deformações influenciam o resultado dos pinos.</p></div>
+<div class="slide-footer"><span>FÍSICA · FUNDAMENTAÇÃO E APLICAÇÕES</span><span>11</span></div></section>
+<section class="slide slide-feature slide-extended" id="slide-12" aria-label="Energia e atrito" data-nav-title="Energia e atrito" hidden>
+<div class="section-heading"><span class="section-index">12 / 18</span><span class="section-kicker">ANÁLISE ENERGÉTICA</span></div>
+<div class="feature-content"><h1>Trabalho, energia e dissipação</h1><div class="feature-grid physics-explained"><article class="feature-card"><span class="feature-number">01</span><h2>Energia cinética</h2><p>Eₖ = m·v²/2; quando há rotação, soma-se a energia cinética rotacional.</p></article>
+<article class="feature-card"><span class="feature-number">02</span><h2>Energia potencial</h2><p>Eₚ = m·g·h, tomando como referência a altura h = 0.</p></article>
+<article class="feature-card"><span class="feature-number">03</span><h2>Atrito e perdas</h2><p>Atrito e impactos podem converter energia mecânica em calor, som e deformações.</p></article></div>
+<p class="feature-note">Não declare conservação da energia mecânica em colisões com perdas. No Blender, fricção e restituição são parâmetros aproximados do contato.</p></div>
+<div class="slide-footer"><span>FÍSICA · FUNDAMENTAÇÃO E APLICAÇÕES</span><span>12</span></div></section>
+<section class="slide slide-feature slide-extended" id="slide-13" aria-label="Métodos numéricos" data-nav-title="Métodos numéricos" hidden>
+<div class="section-heading"><span class="section-index">13 / 18</span><span class="section-kicker">SIMULAÇÃO COMPUTACIONAL</span></div>
+<div class="feature-content"><h1>Como o computador calcula o movimento?</h1><div class="feature-grid physics-explained"><article class="feature-card"><span class="feature-number">01</span><h2>Discretização temporal</h2><p>A simulação avança em passos Δt, em vez de calcular todos os instantes continuamente.</p></article>
+<article class="feature-card"><span class="feature-number">02</span><h2>Euler semiexplícito</h2><p>vₙ₊₁ = vₙ + aₙ·Δt; xₙ₊₁ = xₙ + vₙ₊₁·Δt.</p></article>
+<article class="feature-card"><span class="feature-number">03</span><h2>Erro e estabilidade</h2><p>Reduzir Δt em geral reduz o erro de integração, mas colisões e solvers exigem testes específicos.</p></article></div>
+<p class="feature-note">O script 03_CODIGO/python/simulacao_numerica.py compara Euler com a fórmula exata: com Δt = 0,1 s o alcance erra 3,5 %; com Δt = 0,01 s, 0,35 %. O Blender usa o mesmo princípio, com subpassos por quadro.</p></div>
+<div class="slide-footer"><span>FÍSICA · FUNDAMENTAÇÃO E APLICAÇÕES</span><span>13</span></div></section>
+<section class="slide slide-feature slide-extended" id="slide-14" aria-label="Aplicações com código" data-nav-title="Aplicações com código" hidden>
+<div class="section-heading"><span class="section-index">14 / 18</span><span class="section-kicker">DEMONSTRAÇÃO</span></div>
+<div class="feature-content"><h1>Três implementações que podem ser reproduzidas</h1><div class="feature-grid physics-explained"><article class="feature-card"><span class="feature-number">01</span><h2>Aplicação web</h2><p>simulador.html e parque.html: altere v₀, θ e g (lançamento) ou r, ω e m (carrossel) e veja as grandezas recalculadas em tempo real.</p></article>
+<article class="feature-card"><span class="feature-number">02</span><h2>Código Blender</h2><p>03_CODIGO/blender/blender_boliche.py: a bola (6,35 kg) desce uma rampa de 1,65 m, ganha velocidade pela gravidade (m·g·h → ½mv²) e derruba os 10 pinos (1,5 kg) com medidas oficiais.</p></article>
+<article class="feature-card"><span class="feature-number">03</span><h2>Simulação numérica</h2><p>03_CODIGO/python/simulacao_numerica.py: Euler × solução analítica, efeito do arrasto do ar e colisão bola–pino. Gera gráficos e tabelas em resultados/.</p></article></div>
+<p class="feature-note">Todo o código está no repositório: github.com/Daniel-Francisc/ApresentacaoFisica. Nenhuma instalação é necessária para as páginas web; os scripts Python exigem Python 3 e, no caso do boliche, o Blender.</p><p class="demo-link"><a href="simulador.html" target="_blank" rel="noopener noreferrer">Abrir simulador interativo ↗</a> &nbsp;·&nbsp; <a href="../03_CODIGO/blender/blender_boliche.py" target="_blank">Ver código Blender ↗</a> &nbsp;·&nbsp; <a href="https://github.com/Daniel-Francisc/ApresentacaoFisica" target="_blank" rel="noopener noreferrer">Repositório no GitHub ↗</a></p></div>
+<div class="slide-footer"><span>FÍSICA · FUNDAMENTAÇÃO E APLICAÇÕES</span><span>14</span></div></section>
+<section class="slide slide-feature slide-extended" id="slide-15" aria-label="Resultados da simulação numérica" data-nav-title="Resultados" hidden>
+<div class="section-heading"><span class="section-index">15 / 18</span><span class="section-kicker">RESULTADOS</span></div>
+<div class="feature-content"><h1>Resultados da simulação numérica</h1>
+<div class="results-layout">
+<figure class="results-figure"><img src="../03_CODIGO/resultados/lancamento.png" alt="À esquerda, trajetórias analítica, por Euler com passo 0,1 s e com arrasto do ar; à direita, erro no alcance diminuindo proporcionalmente ao passo de tempo"><figcaption>v₀ = 20 m/s, θ = 45°. Com arrasto do ar (k = 0,01 m⁻¹) o alcance cai 23 %: 31,3 m em vez de 40,8 m.</figcaption></figure>
+<div class="results-table"><h2>Colisão bola (6,35 kg, 8 m/s) × pino (1,5 kg)</h2>
+<table><thead><tr><th>e</th><th>Bola depois</th><th>Pino depois</th><th>E<sub>c</sub> perdida</th></tr></thead>
+<tbody><tr><td>1,0</td><td>4,94 m/s</td><td>12,94 m/s</td><td>0 %</td></tr><tr><td>0,7</td><td>5,40 m/s</td><td>11,00 m/s</td><td>9,7 %</td></tr><tr><td>0,5</td><td>5,71 m/s</td><td>9,71 m/s</td><td>14,3 %</td></tr><tr><td>0,0</td><td>6,47 m/s</td><td>6,47 m/s</td><td>19,1 %</td></tr></tbody></table>
+<p>Em todos os casos o momento total fica em 50,8 kg·m/s: o que muda com o coeficiente de restituição <em>e</em> é quanta energia cinética se perde.</p></div>
+</div></div>
+<div class="slide-footer"><span>FÍSICA · RESULTADOS</span><span>15</span></div></section>
+<section class="slide slide-feature slide-extended" id="slide-16" aria-label="Validação e limites" data-nav-title="Validação e limites" hidden>
+<div class="section-heading"><span class="section-index">16 / 18</span><span class="section-kicker">DISCUSSÃO</span></div>
+<div class="feature-content"><h1>O que uma simulação prova — e não prova</h1><div class="feature-grid physics-explained"><article class="feature-card"><span class="feature-number">01</span><h2>Validação</h2><p>Compare resultados com fórmulas analíticas, teste valores-limite e documente as condições iniciais.</p></article>
+<article class="feature-card"><span class="feature-number">02</span><h2>Sensibilidade</h2><p>Altere velocidade, massa, atrito, restituição e resolução temporal uma variável por vez.</p></article>
+<article class="feature-card"><span class="feature-number">03</span><h2>Limites</h2><p>Modelos omitem fenômenos reais; motor gráfico não substitui experimento físico nem software científico validado.</p></article></div>
+<p class="feature-note">Pergunta ao público: se dobrarmos a velocidade de lançamento em 45°, o alcance ideal aumenta quanto? Resposta: quatro vezes, mantendo g e alturas iguais.</p></div>
+<div class="slide-footer"><span>FÍSICA · FUNDAMENTAÇÃO E APLICAÇÕES</span><span>16</span></div></section>
+<section class="slide slide-feature slide-extended" id="slide-17" aria-label="Parque de diversões: movimento circular" data-nav-title="Parque de diversões" hidden>
+<div class="section-heading"><span class="section-index">17 / 18</span><span class="section-kicker">APLICAÇÃO · PARQUE DE DIVERSÕES</span></div>
+<div class="feature-content"><h1>A Física dos brinquedos: carrossel</h1><div class="feature-grid physics-explained">
+<article class="feature-card"><span class="feature-number">01</span><h2>Movimento circular</h2><p>A velocidade tem módulo constante, mas sua direção muda. A aceleração centrípeta aponta para o centro: a<sub>c</sub> = ω²r.</p></article>
+<article class="feature-card"><span class="feature-number">02</span><h2>Segunda lei de Newton</h2><p>Uma força resultante radial F<sub>c</sub> = mω²r sustenta o movimento circular. Aumentar ω eleva F com o quadrado de ω.</p></article>
+<article class="feature-card"><span class="feature-number">03</span><h2>Experimento interativo</h2><p>Abra parque.html, ajuste raio, velocidade angular e massa. Compare velocidade, aceleração, força radial e período.</p></article></div>
+<p class="feature-note">Ex.: r = 4 m, ω = 1 rad/s, m = 60 kg → v = 4 m/s, a = 4 m/s² e F = 240 N. Dobrando ω: F = 960 N (1,6 g). Modelo didático, sem avaliação estrutural de brinquedos reais.</p><p class="demo-link"><a href="parque.html" target="_blank" rel="noopener noreferrer">Abrir simulação do parque de diversões ↗</a> &nbsp;·&nbsp; <a href="js/parque.js" target="_blank">Ver código JavaScript ↗</a> &nbsp;·&nbsp; <a href="../03_CODIGO/blender/blender_carrossel.py" target="_blank">Carrossel no Blender ↗</a> &nbsp;·&nbsp; <a href="../03_CODIGO/blender/blender_parque.py" target="_blank">Parque completo no Blender ↗</a></p></div>
+<div class="slide-footer"><span>FÍSICA · PARQUE DE DIVERSÕES</span><span>17</span></div></section>
+    <section class="slide slide-references" id="slide-18" aria-label="Referências bibliográficas" hidden>
+      <div class="section-heading">
+        <span class="section-index">18 / 18</span>
+        <span class="section-kicker">FONTES E CONSULTAS</span>
+      </div>
+      <div class="references-body">
+        <p class="reference-overline">REFERÊNCIAS BIBLIOGRÁFICAS</p>
+        <h1>Fontes</h1>
+        <article class="reference-entry">
+          <span class="reference-number">01</span>
+          <div>
+            <p class="reference-author">BLENDER FOUNDATION</p>
+            <h2>Introduction — Blender 3.0 Reference Manual</h2>
+            <a href="https://docs.blender.org/manual/en/3.0/getting_started/about/introduction.html" target="_blank" rel="noopener noreferrer">Documentação oficial sobre ferramentas e fluxo integrado <span aria-hidden="true">↗</span></a>
+            <p class="reference-note">Física: <a href="https://docs.blender.org/manual/en/3.0/physics/index.html" target="_blank" rel="noopener noreferrer">Blender 3.0 Manual — Physics</a>. Python: <a href="https://docs.blender.org/api/3.0/info_overview.html" target="_blank" rel="noopener noreferrer">Blender 3.0.1 Python API — Overview</a>. Licença: <a href="https://docs.blender.org/manual/en/3.0/getting_started/about/license.html" target="_blank" rel="noopener noreferrer">About Free Software and the GPL</a>. Corpos rígidos: <a href="https://docs.blender.org/manual/en/3.0/physics/rigid_body/index.html" target="_blank" rel="noopener noreferrer">Rigid Body</a>.</p>
+          </div>
+        </article>
+        <article class="reference-entry">
+          <span class="reference-number">02</span>
+          <div>
+            <p class="reference-author">PRODUÇÕES E PROCESSOS</p>
+            <h2>Estudos de caso de animação</h2>
+            <p class="reference-note">FAILES, Ian. “How the ‘I Lost My Body’ filmmakers used Blender to create their startling animated feature”. <em>befores &amp; afters</em>, 30 nov. 2019. <a href="https://beforesandafters.com/2019/11/30/how-the-i-lost-my-body-filmmakers-used-blender-to-create-their-startling-animated-feature/" target="_blank" rel="noopener noreferrer">Artigo e entrevista com Jérémy Clapin <span aria-hidden="true">↗</span></a></p>
+            <p class="reference-note"><em>Flow</em> (2024). <a href="https://flowthemovie.com/" target="_blank" rel="noopener noreferrer">Site oficial <span aria-hidden="true">↗</span></a>. FOLEY, Joe. “How Blender helped Gints Zilbalodis make Oscar-nominated Flow”. <em>Creative Bloq</em>, 29 jan. 2025. <a href="https://www.creativebloq.com/entertainment/movies-tv-shows/how-blender-helped-gints-zilbalodis-make-oscar-nominated-flow" target="_blank" rel="noopener noreferrer">Artigo sobre a produção <span aria-hidden="true">↗</span></a></p>
+            <p class="reference-note">FAILES, Ian. “Giving ‘Spider-Man: Across the Spider-Verse’ that crucial hand-made quality”. <em>befores &amp; afters</em>, 10 jan. 2024. <a href="https://beforesandafters.com/2024/01/10/giving-spider-man-across-the-spider-verse-that-crucial-hand-made-quality/" target="_blank" rel="noopener noreferrer">Entrevista com Pav Grochola <span aria-hidden="true">↗</span></a></p>
+          </div>
+        </article>
+        <article class="reference-entry">
+          <span class="reference-number">03</span>
+          <div>
+            <p class="reference-author">FÍSICA BÁSICA</p>
+            <h2>Mecânica clássica: Newton, cinemática, colisões e movimento circular</h2>
+            <p class="reference-note">HALLIDAY, D.; RESNICK, R.; WALKER, J. <em>Fundamentos de Física</em>, v. 1: Mecânica. 10. ed. Rio de Janeiro: LTC, 2016. — LING, S. J.; SANNY, J.; MOEBS, W. <em>University Physics</em>, v. 1. Houston: OpenStax, 2016. <a href="https://openstax.org/details/books/university-physics-volume-1" target="_blank" rel="noopener noreferrer">Livro aberto <span aria-hidden="true">↗</span></a></p>
+            <p class="reference-note">UNITED STATES BOWLING CONGRESS (USBC). <em>Equipment Specifications and Certifications Manual</em> (dimensões e massas de bolas e pinos usadas no script do Blender).</p>
+          </div>
+        </article>
+      </div>
+      <div class="slide-footer"><span>REFERÊNCIAS</span><span>18</span></div>
+    </section>
+  </main>
+
+  <footer class="controls">
+    <div class="progress-track" aria-label="Progresso da apresentação"><span class="progress-value"></span></div>
+    <div class="controls-inner">
+      <span class="page-count"><strong class="current-page">01</strong><span class="count-divider">/</span>18</span>
+      <div class="arrow-controls">
+        <button class="arrow-button" id="previous" aria-label="Página anterior" disabled>←</button>
+        <button class="arrow-button" id="next" aria-label="Próxima página">→</button>
+      </div>
+      <span class="keyboard-hint">USE <kbd>←</kbd> <kbd>→</kbd> PARA NAVEGAR</span>
+    </div>
+  </footer>
+</body>
+</html>
