@@ -12,6 +12,7 @@ O seminário mostra como os conceitos da mecânica clássica (leis de Newton, qu
 .
 ├── README.md                       este arquivo (guia da entrega)
 ├── index.html                      atalho: abre os slides
+├── LINK_REPOSITORIO.txt            link do repositório e integrantes
 │
 ├── 01_PARTE_ESCRITA/               parte escrita
 │   ├── APOSTILA.pdf                teoria, exemplos resolvidos, resultados e perguntas (6 páginas)
