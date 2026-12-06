@@ -1,6 +1,8 @@
 # Simulação física usando o Blender
 
-**Seminário de Física — UnDF** · Primeira apresentação: **07/12/2026, às 9h** · Duração: 60 minutos
+**Universidade do Distrito Federal (UnDF)** · Bases da Engenharia de Software V — Física · Turma 2026.2 (5º semestre)
+
+**Professor:** Gustavo Garcia de Melo · Primeira apresentação: **07/12/2026, às 9h** · Duração: 60 minutos
 
 **Integrantes:** Estevão Souza Araújo, Francisco Daniel Bento dos Santos e Jasmine de Sá Araujo
 
@@ -21,7 +23,7 @@ O seminário mostra como os conceitos da mecânica clássica (leis de Newton, qu
 │   └── *.md                        textos-fonte dos PDFs
 │
 ├── 02_APRESENTACAO/                slides e simuladores (abrir no navegador)
-│   ├── index.html                  ← SLIDES (18)
+│   ├── index.html                  ← SLIDES (19)
 │   ├── simulador.html              simulador de lançamento oblíquo
 │   ├── parque.html                 simulador do carrossel (movimento circular)
 │   ├── css/, js/, assets/          estilos, código JavaScript, imagens e GIF
@@ -44,14 +46,14 @@ O seminário mostra como os conceitos da mecânica clássica (leis de Newton, qu
 
 | Instrução | Como foi atendida |
 |---|---|
-| Apresentação instrutiva, com bom nível de detalhamento | 18 slides com teoria, exemplos numéricos e demonstrações ao vivo; apostila com deduções, exemplos resolvidos, tabelas de resultados e perguntas para discussão |
+| Apresentação instrutiva, com bom nível de detalhamento | 19 slides com teoria, exemplos numéricos e demonstrações ao vivo; apostila com deduções, exemplos resolvidos, tabelas de resultados e perguntas para discussão |
 | Trabalhar os conceitos | Leis de Newton, queda livre, lançamento oblíquo, momento linear, impulso, restituição, energia, movimento circular, pêndulo, plano inclinado e integração numérica (slides 5–13; apostila §2–4; relatório §3) |
 | Trabalhar as aplicações | 2 simuladores web, 1 simulação numérica em Python e 3 cenas físicas no Blender, todas com resultados comparados à teoria (slides 14–17; apostila §5–6; relatório §4–6) |
 | Disponibilizar o código em repositório | Todo o código está neste repositório, em `02_APRESENTACAO/js/` e `03_CODIGO/` |
 | Duração de 1 hora (±10 min) | Roteiro cronometrado de 60 minutos (`01_PARTE_ESCRITA/ROTEIRO_APRESENTACAO.pdf`) |
 | Início às 9h | Primeira apresentação do dia, às 9h00 |
 | Entregar parte escrita e código antes da aula de 07/12/2026 | Slides, apostila, relatório, roteiro, código e cenas completos neste repositório |
-| Não se limitar aos materiais sugeridos | Documentação oficial do Blender, Halliday, OpenStax, especificações da USBC e reportagens sobre produções feitas no Blender |
+| Não se limitar aos materiais sugeridos | Documentação oficial do Blender, Halliday, OpenStax, especificações da USBC, reportagens sobre produções feitas no Blender e pesquisa complementar do grupo sobre motores de física e *bake* (ArtisticRender, iRender, Tekriss, Marvelous Designer, Skills.rest, LearnBlender) |
 
 ## Como executar
 
@@ -88,9 +90,14 @@ blender --background --python 03_CODIGO/blender/blender_carrossel.py -- --simula
 
 ## Referências principais
 
-- Blender Foundation. *Blender 3.0 Manual*: [Physics](https://docs.blender.org/manual/en/3.0/physics/index.html), [Rigid Body](https://docs.blender.org/manual/en/3.0/physics/rigid_body/index.html) e [Python API](https://docs.blender.org/api/3.0/info_overview.html).
+A bibliografia completa, no formato ABNT, está no fim da apostila e do relatório (`01_PARTE_ESCRITA/`) e nos slides 18 e 19.
+
+- Blender Foundation. *Blender Manual*: [Physics](https://docs.blender.org/manual/en/3.0/physics/index.html), [Rigid Body](https://docs.blender.org/manual/en/3.0/physics/rigid_body/index.html), [Baking Physics Simulations](https://docs.blender.org/manual/en/5.0/physics/baking.html) e [Python API](https://docs.blender.org/api/3.0/info_overview.html).
 - Halliday, Resnick e Walker. *Fundamentos de Física*, v. 1: Mecânica. 10. ed. LTC, 2016.
 - OpenStax. [*University Physics*, v. 1](https://openstax.org/details/books/university-physics-volume-1).
 - USBC. *Equipment Specifications and Certifications Manual* (medidas de bola e pinos).
+- ArtisticRender. [*Blender rigid body simulation guide*](https://artisticrender.com/blender-rigid-body-simulation-guide/).
+- Vu, V. [*How to bake simulations in Blender before a render farm*](https://irendering.net/bake-simulations-blender-render-farm/). iRender, 2026.
+- Pesquisa complementar do grupo: [Tekriss](https://blender.tekriss.com/blender-4-physics-simulation-deep-dive-mastering-rigid-body-soft-body-cloth-fluid-dynamics/), [Marvelous Designer](https://www.marvelousdesigner.com/explore/guide/3d-cloth-simulation-physics-engines-2026), [Skills.rest](https://skills.rest/skill/blender-simulation-el4cteo), [LearnBlender](https://learn-blender.org/manual).
 
 A imagem de capa (cena de parque modelada no Blender) e o GIF do boliche fazem parte do material original do grupo. Os pôsteres de filmes são usados apenas para fins acadêmicos de ilustração.

@@ -1,11 +1,13 @@
 ---
 title: "Roteiro da apresentação — 60 minutos"
-subtitle: "Simulação física usando o Blender — UnDF"
+subtitle: "Simulação física usando o Blender — UnDF · Bases da Engenharia de Software V — Física · Turma 2026.2"
 ---
 
 **Integrantes:** Estevão Souza Araújo, Francisco Daniel Bento dos Santos e Jasmine de Sá Araujo
 
-**Primeira apresentação** · **Início:** 9h00 · **Tempo:** 60 min (tolerância de 50 a 70 min) · **Slides:** 18
+**Professor:** Gustavo Garcia de Melo · **Disciplina:** Bases da Engenharia de Software V — Física · **Turma:** 2026.2 (5º semestre)
+
+**Primeira apresentação** · **Início:** 9h00 · **Tempo:** 60 min (tolerância de 50 a 70 min) · **Slides:** 19
 
 | Bloco | Tempo | Slides / demo | Apresentador(a) |
 |---|---|---|---|
@@ -16,7 +18,7 @@ subtitle: "Simulação física usando o Blender — UnDF"
 | 5. Colisões, energia e boliche | 31–40 min | 11–12 + GIF + Blender | Jasmine |
 | 6. Métodos numéricos, código e resultados | 40–48 min | 13–15 + `simulacao_numerica.py` | Jasmine |
 | 7. Parque de diversões | 48–54 min | 17 + `02_APRESENTACAO/parque.html` | Estevão |
-| 8. Limites, síntese e perguntas | 54–60 min | 16, 18 | Todos |
+| 8. Limites, síntese e perguntas | 54–60 min | 16, 18–19 | Todos |
 
 ## 1. Abertura e Blender (8 min · slides 1–4) — Estevão
 Apresentar o grupo e o objetivo: usar simulação para estudar Física. Diferenciar **modelagem** (forma), **animação** (movimento desenhado quadro a quadro) e **simulação** (movimento calculado por leis físicas). Citar os filmes como exemplos de uso profissional do Blender (*Flow* ganhou o Oscar de animação de 2025).

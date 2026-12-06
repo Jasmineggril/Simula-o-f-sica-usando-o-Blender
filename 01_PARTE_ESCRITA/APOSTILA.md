@@ -1,13 +1,19 @@
----
-title: "Simulação física usando o Blender"
-subtitle: "Apostila do seminário de Física"
----
-
-**Apresentação:** 07/12/2026, 9h (primeira apresentação) · **Duração:** 60 minutos · **Repositório:** <https://github.com/Daniel-Francisc/ApresentacaoFisica>
-
-**Integrantes:** Estevão Souza Araújo, Francisco Daniel Bento dos Santos e Jasmine de Sá Araujo
-
-**Instituição:** Universidade do Distrito Federal (UnDF) — Seminário de Física
+<div class="capa">
+<div>
+<p class="inst">UNIVERSIDADE DO DISTRITO FEDERAL — UnDF</p>
+<p class="curso">Bases da Engenharia de Software V — Física<br>Turma 2026.2 · 5º semestre</p>
+</div>
+<div>
+<p class="titulo">Simulação física usando o Blender</p>
+<p class="sub">Apostila do seminário — primeira apresentação, 07/12/2026, 9h</p>
+</div>
+<div>
+<p class="autores">Estevão Souza Araújo<br>Francisco Daniel Bento dos Santos<br>Jasmine de Sá Araujo</p>
+<p class="prof">Professor: Gustavo Garcia de Melo</p>
+<p class="repo">Repositório: github.com/Jasmineggril/Simula-o-f-sica-usando-o-Blender</p>
+</div>
+<p class="local">Brasília — DF<br>Dezembro de 2026</p>
+</div>
 
 ## 1. Objetivo
 
@@ -24,7 +30,7 @@ O Blender é um software livre (licença GPL) de criação 3D que reúne modelag
 | Fluid (fluidos) | líquidos e fumaça em um domínio | conservação de massa, viscosidade |
 | Force Fields (campos de força) | vento, vórtice, força central | campos vetoriais, superposição de forças |
 
-Em uma cena de corpos rígidos, cada objeto é **ativo** (movido pela física) ou **passivo** (fixo ou guiado por animação, servindo como obstáculo). A gravidade é global e, como o eixo vertical do Blender é Z, vale (0, 0, −9,81) m/s². Toda a cena pode ser montada por código, pela API Python (`bpy`).
+Em uma cena de corpos rígidos, cada objeto é **ativo** (movido pela física) ou **passivo** (fixo ou guiado por animação, servindo como obstáculo). A gravidade é global e, como o eixo vertical do Blender é Z, vale (0, 0, −9,81) m/s². Toda a cena pode ser montada por código, pela API Python (`bpy`). Por baixo, os corpos rígidos usam o motor de física **Bullet**; os parâmetros do mundo de corpos rígidos (subpassos por quadro e iterações do solucionador) controlam quantas vezes o movimento é recalculado (ARTISTIC RENDER).
 
 ## 3. Fundamentos físicos
 
@@ -81,6 +87,10 @@ O computador não resolve as equações de forma contínua: ele avança em passo
 v[n+1] = v[n] + a[n]·Δt  e depois  x[n+1] = x[n] + v[n+1]·Δt
 
 Quanto menor o Δt, menor o erro, porém mais cálculos são necessários. No Blender isso aparece como **subpassos por quadro** (*Substeps per Frame*) e **iterações do solucionador** (*Solver Iterations*) do mundo de corpos rígidos. Com poucos subpassos, objetos rápidos podem atravessar outros ou colisões podem ficar instáveis.
+
+### 4.1 Cache e *bake*
+
+Cada quadro de uma simulação é calculado a partir do quadro anterior. Ao apertar Play, o Blender guarda o resultado num **cache** em memória; por isso, na primeira reprodução a cena pode "travar" e, ao saltar direto para o meio da linha do tempo, o resultado ainda não existe. O manual do Blender recomenda fazer o ***bake*** (gravar a simulação) antes de renderizar, para que o resultado seja sempre o mesmo (BLENDER FOUNDATION, *Baking Physics Simulations*). Isso é ainda mais importante quando a renderização é dividida entre vários computadores, que não compartilham o cache em memória (VU, 2026).
 
 ## 5. Aplicações com código
 
@@ -152,10 +162,38 @@ O momento se conserva em todos os casos. O coeficiente de restituição só muda
 
 ## 9. Referências
 
-- BLENDER FOUNDATION. *Blender 3.0 Reference Manual*: Physics; Rigid Body; Gravity; Force Fields. <https://docs.blender.org/manual/en/3.0/physics/index.html>
-- BLENDER FOUNDATION. *Blender 3.0 Python API Documentation*. <https://docs.blender.org/api/3.0/info_overview.html>
-- HALLIDAY, D.; RESNICK, R.; WALKER, J. *Fundamentos de Física*, v. 1: Mecânica. 10. ed. Rio de Janeiro: LTC, 2016.
-- LING, S. J.; SANNY, J.; MOEBS, W. *University Physics*, v. 1. Houston: OpenStax, 2016. <https://openstax.org/details/books/university-physics-volume-1>
-- UNITED STATES BOWLING CONGRESS. *Equipment Specifications and Certifications Manual*.
-- FAILES, I. How the "I Lost My Body" filmmakers used Blender… *befores & afters*, 30 nov. 2019.
-- FOLEY, J. How Blender helped Gints Zilbalodis make Oscar-nominated Flow. *Creative Bloq*, 29 jan. 2025.
+### Documentação oficial e livros
+
+ARTISTIC RENDER. *Blender rigid body simulation guide*. Disponível em: <https://artisticrender.com/blender-rigid-body-simulation-guide/>. Acesso em: 6 dez. 2026.
+
+BLENDER FOUNDATION. *Blender 3.0 Reference Manual: Physics*. Disponível em: <https://docs.blender.org/manual/en/3.0/physics/index.html>. Acesso em: 6 dez. 2026.
+
+BLENDER FOUNDATION. *Blender 3.0 Reference Manual: Rigid Body*. Disponível em: <https://docs.blender.org/manual/en/3.0/physics/rigid_body/index.html>. Acesso em: 6 dez. 2026.
+
+BLENDER FOUNDATION. *Blender 5.0 Reference Manual: Baking Physics Simulations*. Disponível em: <https://docs.blender.org/manual/en/5.0/physics/baking.html>. Acesso em: 6 dez. 2026.
+
+BLENDER FOUNDATION. *Blender 3.0 Python API Documentation*. Disponível em: <https://docs.blender.org/api/3.0/info_overview.html>. Acesso em: 6 dez. 2026.
+
+FAILES, I. How the "I Lost My Body" filmmakers used Blender to create their startling animated feature. *befores & afters*, 30 nov. 2019.
+
+FOLEY, J. How Blender helped Gints Zilbalodis make Oscar-nominated Flow. *Creative Bloq*, 29 jan. 2025.
+
+HALLIDAY, D.; RESNICK, R.; WALKER, J. *Fundamentos de Física*, v. 1: Mecânica. 10. ed. Rio de Janeiro: LTC, 2016.
+
+LING, S. J.; SANNY, J.; MOEBS, W. *University Physics*, v. 1. Houston: OpenStax, 2016. Disponível em: <https://openstax.org/details/books/university-physics-volume-1>. Acesso em: 6 dez. 2026.
+
+UNITED STATES BOWLING CONGRESS. *Equipment Specifications and Certifications Manual*. Arlington: USBC.
+
+VU, V. How to bake simulations in Blender before a render farm (2026): Geometry Nodes, physics and fluid caches. *iRender*, 25 nov. 2026. Disponível em: <https://irendering.net/bake-simulations-blender-render-farm/>. Acesso em: 6 dez. 2026.
+
+### Pesquisa complementar do grupo
+
+Fontes levantadas pelo grupo na pesquisa "Simulação física no Blender", usadas como leitura de apoio sobre motores de física, tecidos e *bake* de simulações.
+
+LEARNBLENDER. *Blender manual: simple guide to the official docs*. 2026. Disponível em: <https://learn-blender.org/manual>. Acesso em: 6 dez. 2026.
+
+MARVELOUS DESIGNER. *Top 6 3D cloth simulation tools and physics engines (2026)*. 2026. Disponível em: <https://www.marvelousdesigner.com/explore/guide/3d-cloth-simulation-physics-engines-2026>. Acesso em: 6 dez. 2026.
+
+SKILLS.REST. *Bake rigid bodies, cloth, and fluid simulations in Blender*. 2026. Disponível em: <https://skills.rest/skill/blender-simulation-el4cteo>. Acesso em: 6 dez. 2026.
+
+TEKRISS. *Blender physics deep dive: mastering rigid body, soft body, cloth & fluid dynamics*. 2024. Disponível em: <https://blender.tekriss.com/blender-4-physics-simulation-deep-dive-mastering-rigid-body-soft-body-cloth-fluid-dynamics/>. Acesso em: 6 dez. 2026.

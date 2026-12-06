@@ -1,13 +1,19 @@
----
-title: "Simulação física usando o Blender"
-subtitle: "Relatório acadêmico — Seminário de Física: aplicações em lançamento, colisões e parque de diversões"
----
-
-**Data:** 07 de dezembro de 2026 · **Repositório:** <https://github.com/Daniel-Francisc/ApresentacaoFisica>
-
-**Integrantes:** Estevão Souza Araújo, Francisco Daniel Bento dos Santos e Jasmine de Sá Araujo
-
-**Instituição:** Universidade do Distrito Federal (UnDF) — Seminário de Física
+<div class="capa">
+<div>
+<p class="inst">UNIVERSIDADE DO DISTRITO FEDERAL — UnDF</p>
+<p class="curso">Bases da Engenharia de Software V — Física<br>Turma 2026.2 · 5º semestre</p>
+</div>
+<div>
+<p class="titulo">Simulação física usando o Blender</p>
+<p class="sub">Relatório acadêmico — aplicações em lançamento, colisões e parque de diversões</p>
+</div>
+<div>
+<p class="autores">Estevão Souza Araújo<br>Francisco Daniel Bento dos Santos<br>Jasmine de Sá Araujo</p>
+<p class="prof">Professor: Gustavo Garcia de Melo</p>
+<p class="repo">Repositório: github.com/Jasmineggril/Simula-o-f-sica-usando-o-Blender</p>
+</div>
+<p class="local">Brasília — DF<br>Dezembro de 2026</p>
+</div>
 
 ## Resumo
 
@@ -49,6 +55,8 @@ A Física descreve sistemas por meio de modelos matemáticos; a computação per
 | `03_CODIGO/blender/blender_boliche.py` | Blender 3.x/4.x, API `bpy` | corpos rígidos (Bullet): pista passiva, bola e 10 pinos ativos |
 
 Na cena do Blender foram usados valores próximos das especificações da USBC: bola com raio de 0,109 m e massa de 6,35 kg; pinos com 0,381 m de altura, 0,121 m de diâmetro e 1,5 kg, dispostos em triângulo com 0,305 m entre centros; bola solta em repouso no alto de uma rampa de 30° (h ≈ 1,65 m); 60 quadros/s, 20 subpassos e 20 iterações do solucionador. A velocidade da bola vem só da descida da rampa, pela conversão de energia potencial em cinética.
+
+Os corpos rígidos do Blender são resolvidos pelo motor Bullet, com objetos ativos (movidos pela física) e passivos (obstáculos) (ARTISTIC RENDER). Como cada quadro depende do anterior, a simulação precisa ser reproduzida em sequência ou gravada (*bake*) antes da renderização, conforme recomenda o manual do Blender (BLENDER FOUNDATION, *Baking Physics Simulations*; VU, 2026).
 
 Para reproduzir: abrir as páginas HTML em um navegador; executar `python 03_CODIGO/python/simulacao_numerica.py`; e, no Blender, executar o script pela aba *Scripting* ou com `blender --background --python 03_CODIGO/blender/blender_boliche.py -- --simular`.
 
@@ -113,16 +121,38 @@ Os quatro artefatos desenvolvidos mostram o caminho completo de um estudo comput
 
 ## Referências
 
-BLENDER FOUNDATION. *Blender 3.0 Reference Manual: Physics*. Disponível em: <https://docs.blender.org/manual/en/3.0/physics/index.html>.
+### Documentação oficial e livros
 
-BLENDER FOUNDATION. *Blender 3.0 Reference Manual: Rigid Body*. Disponível em: <https://docs.blender.org/manual/en/3.0/physics/rigid_body/index.html>.
+ARTISTIC RENDER. *Blender rigid body simulation guide*. Disponível em: <https://artisticrender.com/blender-rigid-body-simulation-guide/>. Acesso em: 6 dez. 2026.
 
-BLENDER FOUNDATION. *Blender 3.0 Python API Documentation*. Disponível em: <https://docs.blender.org/api/3.0/info_overview.html>.
+BLENDER FOUNDATION. *Blender 3.0 Reference Manual: Physics*. Disponível em: <https://docs.blender.org/manual/en/3.0/physics/index.html>. Acesso em: 6 dez. 2026.
+
+BLENDER FOUNDATION. *Blender 3.0 Reference Manual: Rigid Body*. Disponível em: <https://docs.blender.org/manual/en/3.0/physics/rigid_body/index.html>. Acesso em: 6 dez. 2026.
+
+BLENDER FOUNDATION. *Blender 5.0 Reference Manual: Baking Physics Simulations*. Disponível em: <https://docs.blender.org/manual/en/5.0/physics/baking.html>. Acesso em: 6 dez. 2026.
+
+BLENDER FOUNDATION. *Blender 3.0 Python API Documentation*. Disponível em: <https://docs.blender.org/api/3.0/info_overview.html>. Acesso em: 6 dez. 2026.
+
+FAILES, I. How the "I Lost My Body" filmmakers used Blender to create their startling animated feature. *befores & afters*, 30 nov. 2019.
+
+FOLEY, J. How Blender helped Gints Zilbalodis make Oscar-nominated Flow. *Creative Bloq*, 29 jan. 2025.
 
 HALLIDAY, D.; RESNICK, R.; WALKER, J. *Fundamentos de Física*, v. 1: Mecânica. 10. ed. Rio de Janeiro: LTC, 2016.
 
-LING, S. J.; SANNY, J.; MOEBS, W. *University Physics*, v. 1. Houston: OpenStax, 2016. Disponível em: <https://openstax.org/details/books/university-physics-volume-1>.
+LING, S. J.; SANNY, J.; MOEBS, W. *University Physics*, v. 1. Houston: OpenStax, 2016. Disponível em: <https://openstax.org/details/books/university-physics-volume-1>. Acesso em: 6 dez. 2026.
 
 UNITED STATES BOWLING CONGRESS. *Equipment Specifications and Certifications Manual*. Arlington: USBC.
 
-FOLEY, J. How Blender helped Gints Zilbalodis make Oscar-nominated Flow. *Creative Bloq*, 29 jan. 2025.
+VU, V. How to bake simulations in Blender before a render farm (2026): Geometry Nodes, physics and fluid caches. *iRender*, 25 nov. 2026. Disponível em: <https://irendering.net/bake-simulations-blender-render-farm/>. Acesso em: 6 dez. 2026.
+
+### Pesquisa complementar do grupo
+
+Fontes levantadas pelo grupo na pesquisa "Simulação física no Blender", usadas como leitura de apoio sobre motores de física, tecidos e *bake* de simulações.
+
+LEARNBLENDER. *Blender manual: simple guide to the official docs*. 2026. Disponível em: <https://learn-blender.org/manual>. Acesso em: 6 dez. 2026.
+
+MARVELOUS DESIGNER. *Top 6 3D cloth simulation tools and physics engines (2026)*. 2026. Disponível em: <https://www.marvelousdesigner.com/explore/guide/3d-cloth-simulation-physics-engines-2026>. Acesso em: 6 dez. 2026.
+
+SKILLS.REST. *Bake rigid bodies, cloth, and fluid simulations in Blender*. 2026. Disponível em: <https://skills.rest/skill/blender-simulation-el4cteo>. Acesso em: 6 dez. 2026.
+
+TEKRISS. *Blender physics deep dive: mastering rigid body, soft body, cloth & fluid dynamics*. 2024. Disponível em: <https://blender.tekriss.com/blender-4-physics-simulation-deep-dive-mastering-rigid-body-soft-body-cloth-fluid-dynamics/>. Acesso em: 6 dez. 2026.

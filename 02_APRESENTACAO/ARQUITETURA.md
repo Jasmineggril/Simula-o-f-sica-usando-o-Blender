@@ -18,23 +18,36 @@ A regra central é: **conteúdo pode mudar sem reescrever o comportamento; apar�
 
 - `.brand`: marca no canto esquerdo, com símbolo do Blender e identificação da apresentação.
 - `.page-nav`: navegação principal.
-- Cada botão usa `data-go` com índice iniciado em zero: capa = `0`, “O que é?” = `1`, diferenciais = `2`, animações = `3`, Física = `4`, gravidade = `5`, fluidos = `6`, fontes = `7`.
+- Os botões do menu são gerados por `js/main.js` a partir do vetor `labels` (um rótulo por slide); cada botão recebe `data-go` com o índice do slide, começando em zero.
 - `.topbar-meta`: pequeno indicador de estado visual.
 
 ### Área dos slides (`.presentation`)
 
 Cada página é um elemento `section.slide`. O JavaScript coleta todos os elementos com essa classe.
 
-| Slide | ID | Classes principais | Finalidade |
-|---|---|---|---|
-| Capa | `slide-1` | `.slide.slide-cover` | Abertura e identificação do trabalho. |
-| O que é? | `slide-2` | `.slide.slide-content` | Apresentação resumida do Blender. |
-| Diferenciais | `slide-3` | `.slide.slide-feature` | Características que distinguem o Blender. |
-| Animações | `slide-4` | `.slide.slide-feature` | Exemplos de filmes produzidos com Blender. |
-| Física | `slide-5` | `.slide.slide-feature` | Introdução aos recursos físicos nativos e à automação com Python. |
-| Gravidade e Rigid Body | `slide-6` | `.slide.slide-feature` | Configuração da gravidade e tipos de corpo rígido. |
-| Fluidos e campos | `slide-7` | `.slide.slide-feature` | Introdução às simulações de fluidos, tecido e campos de força. |
-| Referências | `slide-8` | `.slide.slide-references` | Fontes bibliográficas consultadas. |
+| Slide | ID | Finalidade |
+|---|---|---|
+| Capa | `slide-1` | Abertura, disciplina, turma, integrantes e professor. |
+| O que é? | `slide-2` | Apresentação do Blender e GIF do boliche. |
+| Diferenciais | `slide-3` | Características do Blender. |
+| Animações | `slide-4` | Filmes produzidos com Blender. |
+| Física | `slide-5` | Recursos físicos nativos e automação com Python. |
+| Gravidade | `slide-6` | Gravidade e corpos rígidos. |
+| Fluidos | `slide-7` | Fluidos, tecido e campos de força. |
+| Leis de Newton | `slide-8` | Três leis com exemplos. |
+| Queda livre | `slide-9` | Modelo ideal de queda livre. |
+| Lançamento | `slide-10` | Lançamento oblíquo. |
+| Colisões | `slide-11` | Momento linear, impulso e restituição. |
+| Energia | `slide-12` | Energia e dissipação. |
+| Métodos | `slide-13` | Integração numérica (Euler). |
+| Código | `slide-14` | As implementações e os links para o código. |
+| Resultados | `slide-15` | Gráfico e tabela da simulação numérica. |
+| Validação | `slide-16` | O que uma simulação prova e não prova. |
+| Parque | `slide-17` | Movimento circular no carrossel. |
+| Fontes | `slide-18` | Referências (1/2). |
+| Fontes 2 | `slide-19` | Referências (2/2) e repositório. |
+
+As páginas `simulador.html` e `parque.html` são independentes e usam `js/simulador.js` e `js/parque.js`.
 
 O slide inicial não tem o atributo `hidden`. Os demais começam com `hidden`. Durante a execução, `main.js` alterna esse atributo e a classe `.is-active`.
 

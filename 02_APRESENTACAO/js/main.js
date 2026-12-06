@@ -1,7 +1,7 @@
 (() => {
   const slides = [...document.querySelectorAll(".slide")];
   const navigation = document.querySelector(".page-nav");
-  const labels = ["Capa", "O que é?", "Diferenciais", "Animações", "Física", "Gravidade", "Fluidos", "Leis de Newton", "Queda livre", "Lançamento", "Colisões", "Energia", "Métodos", "Código", "Resultados", "Validação", "Parque", "Fontes"];
+  const labels = ["Capa", "O que é?", "Diferenciais", "Animações", "Física", "Gravidade", "Fluidos", "Leis de Newton", "Queda livre", "Lançamento", "Colisões", "Energia", "Métodos", "Código", "Resultados", "Validação", "Parque", "Fontes", "Fontes 2"];
   navigation.innerHTML = labels.map((label, i) => `<button class="nav-link" data-go="${i}" aria-label="Ir ao slide ${i + 1}: ${label}">${label}</button>`).join("");
   const navLinks = [...document.querySelectorAll("[data-go]")];
   const previousButton = document.querySelector("#previous");
