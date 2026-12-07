@@ -1,29 +1,34 @@
 # Cenas de Francisco Daniel Bento dos Santos
 
-Cenas feitas no Blender 3.0 e testadas também no Blender 5.3.
+As ideias são do Francisco: boliche com rampa, boliche lançado por script e tanque de água. As cenas originais dele (Blender 3.0) funcionavam, mas tinham alguns problemas:
+- a bola tinha 2 m de diâmetro;
+- eram só 6 pinos;
+- a bola caía no vazio no fim da pista;
+- o tanque dependia de 560 MB de cache.
 
-| Arquivo | O que mostra | Resultado do teste |
+Por isso as três cenas foram **refeitas pelo script `03_CODIGO/blender/cenas_francisco.py`**, mantendo as ideias e os valores dele: bola de 7 kg, atrito 0,15 e restituição 0,05. O trecho de código original do Francisco também foi mantido.
+
+| Arquivo | O que mostra | Resultado medido no Blender 5.3 |
 |---|---|---|
-| `boliche_rampa_francisco.blend` | A bola cai de 15 m sobre uma rampa, desce e entra na pista. É a energia potencial virando energia cinética e depois colisões. | Funciona. A bola chega à pista por volta do quadro 60 e derruba os 6 pinos (strike). |
-| `boliche_lancamento_script_francisco.blend` | A bola é empurrada por animação nos quadros 1 a 5 e, no quadro 6, a física assume (1ª lei de Newton). O script está em `03_CODIGO/blender/boliche_lancamento_francisco.py`. | Funciona. A bola sai a cerca de 11 m/s e derruba 5 dos 6 pinos. Um pino escorrega para fora da pista sem tombar. |
-| `tanque_agua_fluido_francisco.blend` | Simulação de líquido com o Mantaflow: uma torneira (Inflow) enche um tanque com obstáculos (Effectors). Domínio com resolução 100, quadros 1 a 250. | Funciona **desde que** as pastas `config/`, `data/` e `mesh/` (a simulação já calculada, cerca de 560 MB) estejam nesta mesma pasta. |
+| `boliche_rampa_francisco.blend` | A bola é solta a 2,9 m de altura, cai sobre uma rampa curva de 2,5 m (queda livre), desce (plano inclinado) e rola pela pista. A energia potencial vira cinética. | Chega à pista a ≈ 5,6 m/s. O atrito a freia até ≈ 3,6 m/s, ela atinge o pino 1 no quadro 137 (5,7 s) e derruba 5 dos 10 pinos. |
+| `boliche_lancamento_script_francisco.blend` | Ideia e código do Francisco: a bola é empurrada por animação (modo *Animado*) nos quadros 1 a 5 e, no quadro 6, a física assume. Ela continua com a velocidade que tinha (1ª lei de Newton). | Sai a 8,4 m/s (1,4 m em 4 quadros) e atinge o pino 1 no quadro 72 (3,0 s), a 5,2 m/s. **Strike: 10 de 10.** |
+| `tanque_agua_fluido_francisco.blend` | Mantaflow: uma torneira (*Flow*, Inflow) enche um tanque de vidro com 5 obstáculos (*Effectors*). Domínio com resolução 56 e 150 quadros. | A água aparece desde o quadro 15 e enche o tanque. Usa o cache *Replay*, que calcula enquanto a cena toca, então **não precisa de Bake**. |
 
-Configuração comum às duas cenas de boliche:
-- 24 quadros por segundo e 250 quadros;
-- 10 subpassos e 10 iterações do Bullet;
-- bola de 7 kg com colisão de esfera;
-- 6 pinos de 1,5 kg com colisão *Convex Hull*.
+Os números completos estão em `03_CODIGO/resultados/francisco_*.txt`.
+
+Medidas oficiais (USBC):
+- bola de 21,7 cm;
+- pinos de 38,1 cm e 1,5 kg, em triângulo com 30,5 cm entre centros;
+- 18,29 m da linha de falta ao pino 1.
+
+A cena tem canaletas, fosso e paredes no fim da pista.
 
 ## Como abrir
 
-1. Abra o `.blend` no Blender e aperte a barra de espaço (Play).
-2. **Tanque de água:** a simulação de 560 MB não vai para o GitHub, porque passa do limite de tamanho. Há duas formas de ver a água:
-   - copiar as pastas `config/`, `data/` e `mesh/` do arquivo original do Francisco (`meu_blender.rar`) para esta pasta;
-   - ou recalcular: selecione o domínio (`Cubo.003`) e vá em *Propriedades de Física › Cache › Bake All*. Pode levar vários minutos.
-3. A imagem `HdrOutdoorFieldBaseballDayClear001_JPG_4K.JPG` é o céu (HDRI) do tanque e precisa ficar ao lado do `.blend`.
+1. Abra o `.blend` e aperte a barra de espaço (Play). As cenas já abrem pela câmera, e nas de boliche a câmera segue a bola.
+2. **Tanque de água:** na primeira vez que der Play, a água é calculada enquanto toca, por isso fica mais lenta. Da segunda vez em diante, fica fluida. Os arquivos calculados ficam em `cache_tanque_agua/`, ao lado do `.blend`. Essa pasta não vai para o GitHub e é recriada sozinha.
+3. A imagem `HdrOutdoorFieldBaseballDayClear001_JPG_4K.JPG` é o céu do tanque (aparece no modo de render).
 
-## Observações
+## Recriar as cenas
 
-- A escala não é a real: a bola tem 2 m de diâmetro e os pinos 1,5 m de altura. A física funciona igual, mas os números de velocidade não podem ser comparados com um boliche de verdade.
-- O boliche real tem 10 pinos. Estas cenas usam 6.
-- Na cena do script, a bola chega ao fim da pista por volta do quadro 90 e cai da borda.
+No Blender, clique em *Arquivo › Novo › Geral*. Depois vá à aba *Scripting*, abra `03_CODIGO/blender/cenas_francisco.py` e aperte Alt+P. O script monta, testa e salva as três cenas nesta pasta.

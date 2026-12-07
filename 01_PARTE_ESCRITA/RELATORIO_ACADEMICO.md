@@ -107,12 +107,12 @@ Na cena do carrossel (`03_CODIGO/blender/blender_carrossel.py`), com ω = 2 rad/
 
 ### 5.5 Cenas de Francisco (boliche e fluido)
 
-As três cenas de Francisco (`04_CENAS_BLENDER/francisco/`) foram testadas no Blender 5.3 com um script que acompanha a bola e conta como caído todo pino inclinado mais de 45°.
-- **Boliche com rampa.** A bola cai de 15 m, desce a rampa, chega à pista por volta do quadro 60 e derruba os 6 pinos.
-- **Boliche com script.** A bola é empurrada por animação nos quadros 1 a 5 e, a partir do quadro 6, fica livre. Ela mantém a velocidade, como diz a 1ª lei de Newton: segue a cerca de 11 m/s e derruba 5 de 6 pinos.
-- **Tanque de água (Mantaflow, resolução 100, 250 quadros).** Funciona quando a simulação já calculada está na mesma pasta do arquivo. Sem ela, a água não aparece, o que confirma a importância do *bake*.
+As ideias de Francisco foram refeitas em escala real pelo script `03_CODIGO/blender/cenas_francisco.py`: bola de 21,7 cm e 7 kg, 10 pinos de 1,5 kg e pino 1 a 18,29 m da linha de falta. O script testou cada cena no Blender 5.3 e contou como caído todo pino inclinado mais de 45°.
+- **Boliche com rampa.** A bola é solta a 2,9 m, cai sobre uma rampa curva, chega à pista a 5,6 m/s e atinge os pinos a 3,6 m/s. Derruba 5 de 10.
+- **Boliche com script.** A bola é empurrada por animação 1,4 m em 4 quadros (8,4 m/s) e fica livre no quadro 6. Ela mantém a velocidade, como diz a 1ª lei de Newton, perdendo só o que o atrito tira, e atinge os pinos a 5,2 m/s: strike, 10 de 10.
+- **Tanque de água (Mantaflow, resolução 56, cache *Replay*).** A água aparece desde o quadro 15 e enche o tanque, sem precisar de *bake*.
 
-Como a bola tem 2 m de diâmetro, essas cenas servem para mostrar o comportamento, mas não para comparar números com um boliche real.
+A comparação entre as duas cenas de boliche confirma a análise de energia e momento: a bola mais rápida transfere mais momento e derruba todos os pinos.
 
 ## 6. Discussão
 
@@ -133,8 +133,8 @@ Os quatro artefatos desenvolvidos mostram o caminho completo de um estudo comput
 | Integrante | Contribuições registradas | Parte na apresentação |
 |---|---|---|
 | Estevão Souza Araújo | apresentação | abertura, o Blender, Física no Blender e parque de diversões (≈ 20 min) |
-| Francisco Daniel Bento dos Santos | estrutura e design originais dos slides, primeiros slides sobre o Blender e os filmes, imagem de capa do parque, GIF do boliche e as cenas do Blender `boliche_rampa`, `boliche_lancamento_script` (com script em Python) e `tanque_agua_fluido` | leis de Newton, queda livre e lançamento oblíquo com o simulador (≈ 17 min) |
-| Jasmine de Sá Araujo | pesquisa complementar de fontes, organização da entrega, testes das cenas e repositório no GitHub | colisões, boliche no Blender, métodos numéricos, código e resultados (≈ 17 min) |
+| Francisco Daniel Bento dos Santos | estrutura e design originais dos slides, primeiros slides sobre o Blender e os filmes, imagem de capa do parque, GIF do boliche e as ideias e cenas originais do Blender: `boliche_rampa`, `boliche_lancamento_script` (com script em Python) e `tanque_agua_fluido` | leis de Newton, queda livre e lançamento oblíquo com o simulador (≈ 17 min) |
+| Jasmine de Sá Araujo | pesquisa complementar de fontes, organização da entrega, testes e correção das cenas e repositório no GitHub | colisões, boliche no Blender, métodos numéricos, código e resultados (≈ 17 min) |
 
 Limites, síntese e perguntas ficam com os três (≈ 6 min).
 

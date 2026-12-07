@@ -1,0 +1,10 @@
+Cena Tanque_Agua (Blender 5.3.0), Mantaflow, resolução 56, cache REPLAY
+quadro  vértices_da_água  altura_máx_da_água(m)
+    15             10610        1.37
+    30             29766        1.37
+    45             34420        1.37
+    60             38072        1.37
+    75             38600        1.37
+    90             37394        1.37
+
+A água APARECE e o tanque enche.

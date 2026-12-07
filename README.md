@@ -34,7 +34,7 @@ O seminário mostra como os conceitos da mecânica clássica (leis de Newton, qu
 │   ├── blender/blender_parque.py      parque de diversões com gira-gira, balanço e escorregador
 │   ├── blender/blender_carrossel.py   gira-gira com passageiros (atrito × força centrípeta)
 │   ├── blender/blender_boliche.py     rampa, bola e 10 pinos (energia e colisões)
-│   ├── blender/boliche_lancamento_francisco.py  lançamento da bola: animação → física (Francisco)
+│   ├── blender/cenas_francisco.py     monta e testa as 3 cenas do Francisco (boliche e tanque de água)
 │   └── resultados/                    tabelas CSV e gráfico gerados pela simulação numérica
 │
 └── 04_CENAS_BLENDER/               cenas prontas, geradas pelos scripts (Blender 5.3)
@@ -73,7 +73,7 @@ python 03_CODIGO/python/simulacao_numerica.py
 
 **Blender** (3.x, 4.x ou 5.x):
 
-- **cenas prontas:** abra um arquivo de `04_CENAS_BLENDER/` e aperte a barra de espaço (Play). Se nada se mexer na primeira vez, aperte Esc e dê Play de novo. O tanque de água de `04_CENAS_BLENDER/francisco/` só mostra a água com as pastas `config`, `data` e `mesh` ao lado do arquivo (veja o `LEIA-ME.md` dessa pasta);
+- **cenas prontas:** abra um arquivo de `04_CENAS_BLENDER/` e aperte a barra de espaço (Play). Se nada se mexer na primeira vez, aperte Esc e dê Play de novo. No tanque de água (`04_CENAS_BLENDER/francisco/`), a água é calculada enquanto toca: a primeira vez é mais lenta;
 - **gerar pelo código:** aba *Scripting* › *Abrir* › um arquivo de `03_CODIGO/blender/` › *Executar script*. Cada script cria uma cena nova, sem apagar a que estava aberta;
 - **pelo terminal**, simulando e imprimindo os resultados:
 
@@ -93,17 +93,17 @@ blender --background --python 03_CODIGO/blender/blender_carrossel.py -- --simula
 | Balanço (L = 1,8 m) | T = 2,69 s | 2,70 s (15°) e 2,76 s (35°): quase isócrono |
 | Escorregador (26,6°, μ = 0,3) | a = 1,76 m/s², desce em 1,6 s | a caixa desce sozinha (tg θ = 0,5 > μ) |
 | Boliche (rampa de 1,65 m) | v ≈ 4,8 m/s no pé da rampa | a bola rola pela pista e derruba vários pinos |
-| Boliche com rampa (Francisco) | queda de 15 m, energia potencial → cinética | strike: 6 de 6 pinos |
-| Boliche com script (Francisco) | bola empurrada 3 m em 4 quadros, depois livre (1ª lei) | sai a ≈ 11 m/s; 5 de 6 pinos |
-| Tanque de água (Francisco) | fluido Mantaflow, resolução 100, 250 quadros | o tanque enche e a água contorna os obstáculos (precisa da cache ao lado do `.blend`) |
+| Boliche com rampa (Francisco) | queda livre + rampa de 2,5 m: energia potencial → cinética | chega à pista a 5,6 m/s, atinge os pinos a 3,6 m/s; 5 de 10 pinos |
+| Boliche com script (Francisco) | bola empurrada 1,4 m em 4 quadros, depois livre (1ª lei) | sai a 8,4 m/s, atinge os pinos a 5,2 m/s; strike (10 de 10) |
+| Tanque de água (Francisco) | fluido Mantaflow, resolução 56, 150 quadros, cache *Replay* | a água aparece desde o quadro 15 e enche o tanque, sem precisar de Bake |
 
 ## Créditos e participação dos integrantes
 
 | Integrante | Contribuições registradas | Parte na apresentação |
 |---|---|---|
 | Estevão Souza Araújo | apresentação | abertura, o Blender, Física no Blender e parque de diversões (≈ 20 min) |
-| Francisco Daniel Bento dos Santos | estrutura e design originais dos slides, primeiros slides sobre o Blender e os filmes, imagem de capa do parque, GIF do boliche e as cenas `boliche_rampa`, `boliche_lancamento_script` (com script em Python) e `tanque_agua_fluido` | leis de Newton, queda livre e lançamento oblíquo com o simulador (≈ 17 min) |
-| Jasmine de Sá Araujo | pesquisa complementar de fontes, organização da entrega, testes das cenas e repositório no GitHub | colisões, boliche no Blender, métodos numéricos, código e resultados (≈ 17 min) |
+| Francisco Daniel Bento dos Santos | estrutura e design originais dos slides, primeiros slides sobre o Blender e os filmes, imagem de capa do parque, GIF do boliche e as ideias e cenas originais `boliche_rampa`, `boliche_lancamento_script` (com script em Python) e `tanque_agua_fluido` | leis de Newton, queda livre e lançamento oblíquo com o simulador (≈ 17 min) |
+| Jasmine de Sá Araujo | pesquisa complementar de fontes, organização da entrega, testes e correção das cenas e repositório no GitHub | colisões, boliche no Blender, métodos numéricos, código e resultados (≈ 17 min) |
 
 Limites, síntese e perguntas ficam com os três (≈ 6 min).
 
