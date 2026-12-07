@@ -25,9 +25,15 @@ A cena tem canaletas, fosso e paredes no fim da pista.
 
 ## Como abrir
 
-1. Abra o `.blend` e aperte a barra de espaço (Play). As cenas já abrem pela câmera, e nas de boliche a câmera segue a bola.
+1. Abra o `.blend` e aperte a barra de espaço (Play) com o mouse sobre a janela 3D. As cenas abrem na aba *Layout*, pela câmera, e nos boliches a câmera segue a bola.
+   - Nos boliches, a física já vem gravada (*bake*) no arquivo e toca na hora. Para mudar algum valor e simular de novo: *Propriedades da Cena › Ambiente para corpos rígidos › Cache › Excluir todos os Bakes*.
+   - Todas as cenas estão em *Reproduzir › Sincronizar › Reproduzir todos os quadros*. Se o Blender pular quadros, a física para.
 2. **Tanque de água:** na primeira vez que der Play, a água é calculada enquanto toca, por isso fica mais lenta. Da segunda vez em diante, fica fluida. Os arquivos calculados ficam em `cache_tanque_agua/`, ao lado do `.blend`. Essa pasta não vai para o GitHub e é recriada sozinha.
 3. A imagem `HdrOutdoorFieldBaseballDayClear001_JPG_4K.JPG` é o céu do tanque (aparece no modo de render).
+
+## Atenção
+
+O arquivo `tanque_agua.blend` que está em `extras_francisco_originais` é o ORIGINAL do Francisco. Ele só mostra a água com as pastas de cache do `meu blender.rar` ao lado. Para apresentar, use as cenas desta pasta.
 
 ## Recriar as cenas
 

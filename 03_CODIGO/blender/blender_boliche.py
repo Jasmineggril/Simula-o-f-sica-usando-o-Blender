@@ -83,6 +83,7 @@ def corpo_rigido(obj, tipo, massa=1.0, atrito=0.5, restituicao=0.2, forma="CONVE
 def montar_cena():
     cena = nova_cena()
     cena.render.fps = FPS
+    cena.sync_mode = "NONE"          # tocar todos os quadros: a física não pode pular quadro
     cena.frame_start, cena.frame_end = 1, QUADROS
     cena.use_gravity = True
     cena.gravity = (0.0, 0.0, -G)

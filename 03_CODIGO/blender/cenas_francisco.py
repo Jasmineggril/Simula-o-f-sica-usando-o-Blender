@@ -89,6 +89,7 @@ def cena_nova(nome, limpar):
     elif antiga:
         bpy.data.scenes.remove(antiga)
     cena.render.fps = FPS
+    cena.sync_mode = "NONE"   # Play toca TODOS os quadros (se pular quadro, a física para)
     cena.use_gravity = True
     cena.gravity = (0, 0, -G)
     return cena
@@ -256,15 +257,22 @@ def mundo(cena, imagem=None, cor=(0.55, 0.65, 0.8)):
 
 
 def vista_da_camera():
-    """Deixa a janela 3D olhando pela câmera (é o que aparece ao abrir o arquivo)."""
-    tela = bpy.context.screen
-    if not tela:
-        return
-    for area in tela.areas:
-        if area.type == "VIEW_3D":
+    """Abre o arquivo na aba Layout, com a janela 3D olhando pela câmera."""
+    janela = bpy.context.window
+    ws = bpy.data.workspaces.get("Layout")
+    if janela and ws:
+        janela.workspace = ws
+    telas = [ws.screens[0]] if ws and ws.screens else []
+    if bpy.context.screen:
+        telas.append(bpy.context.screen)
+    for tela in telas:
+        for area in tela.areas:
+            if area.type != "VIEW_3D":
+                continue
             area.spaces[0].region_3d.view_perspective = "CAMERA"
             area.spaces[0].shading.type = "SOLID"
             area.spaces[0].shading.color_type = "MATERIAL"
+
 
 
 # ============================ boliche ========================================
@@ -291,7 +299,7 @@ def montar_pista(cena, inicio_x):
     corpo_rigido(cena, fundo, "PASSIVE", atrito=0.6, restituicao=0.2, forma="BOX")
     for lado in (-1, 1):
         p = caixa(f"Parede_lateral_{'E' if lado < 0 else 'D'}", cena,
-                  (PISTA_FIM_X - 0.25, lado * 0.90, 0.35), (3.6, 0.10, 1.4), escuro)
+                  (PISTA_FIM_X - 0.25, lado * 0.90, 0.125), (3.6, 0.10, 0.95), escuro)
         corpo_rigido(cena, p, "PASSIVE", atrito=0.4, restituicao=0.4, forma="BOX")
 
 
@@ -328,9 +336,9 @@ def configurar_mundo_rigido(cena, quadros):
     cena.frame_start, cena.frame_end = 1, quadros
 
 
-def camera_que_segue(cena, bola):
+def camera_que_segue(cena, bola, pos=(-2.6, -0.55, 1.25), alvo=(3.0, 0, 0.15), x_max=PINO_1_X - 2.6, lente=32):
     # posição RELATIVA à bola (a restrição soma a posição x da bola)
-    cam = camera(cena, (-2.4, -2.6, 1.6), (2.5, 0, 0.2), lente=30)
+    cam = camera(cena, pos, alvo, lente=lente)
     c = cam.constraints.new("COPY_LOCATION")
     c.target = bola
     c.use_y = c.use_z = False
@@ -339,7 +347,7 @@ def camera_que_segue(cena, bola):
     # quando a bola passa do pino 1, a câmera para (limite em x)
     lim = cam.constraints.new("LIMIT_LOCATION")
     lim.use_max_x = True
-    lim.max_x = PINO_1_X - 2.6
+    lim.max_x = x_max
     return cam
 
 
@@ -397,7 +405,8 @@ def cena_rampa(limpar):
     # y = 6,5 cm: a bola mira o "bolso" entre os pinos 1 e 3, como um jogador de verdade.
     bola = nova_bola(cena, (-3.8, BOLSO_Y, 2.9))
     configurar_mundo_rigido(cena, quadros)
-    camera_que_segue(cena, bola)
+    # câmera de lado e mais alta, para mostrar a queda e a rampa
+    camera_que_segue(cena, bola, pos=(-1.5, -3.2, 2.6), alvo=(3.0, 0.2, 0.9), x_max=13.0, lente=24)
     sol(cena)
     mundo(cena)
     return cena, bola, pinos, quadros
@@ -554,6 +563,14 @@ def testar_tanque(cena, dom, ate, arquivo):
 
 
 # ============================ principal ======================================
+def gravar_fisica(cena):
+    """Grava (bake) a simulação de corpos rígidos dentro do .blend: o Play só lê, não calcula."""
+    with bpy.context.temp_override(scene=cena):
+        bpy.ops.ptcache.free_bake_all()
+        bpy.ops.ptcache.bake_all(bake=True)
+    cena.frame_set(1)
+
+
 def salvar(caminho):
     vista_da_camera()
     bpy.ops.wm.save_as_mainfile(filepath=caminho, relative_remap=True)
@@ -578,6 +595,7 @@ def principal():
             salvar(os.path.join(saida, "boliche_rampa_francisco.blend"))
         testar_boliche(cena, bola, pinos, q, res("francisco_boliche_rampa.txt"))
         if salvar_arquivos:
+            gravar_fisica(cena)
             salvar(os.path.join(saida, "boliche_rampa_francisco.blend"))
     if "lancamento" in CENAS:
         cena, bola, pinos, q = cena_lancamento(salvar_arquivos)
@@ -585,6 +603,7 @@ def principal():
             salvar(os.path.join(saida, "boliche_lancamento_script_francisco.blend"))
         testar_boliche(cena, bola, pinos, q, res("francisco_boliche_lancamento.txt"))
         if salvar_arquivos:
+            gravar_fisica(cena)
             salvar(os.path.join(saida, "boliche_lancamento_script_francisco.blend"))
     if "tanque" in CENAS:
         cena, dom, q = cena_tanque(salvar_arquivos, saida)

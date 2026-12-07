@@ -298,6 +298,7 @@ def montar():
         for o in list(cena.objects):
             bpy.data.objects.remove(o, do_unlink=True)
     cena.render.fps = FPS
+    cena.sync_mode = "NONE"          # tocar todos os quadros: a física não pode pular quadro
     cena.frame_start, cena.frame_end = 1, QUADROS
     cena.gravity = (0, 0, -G)
 

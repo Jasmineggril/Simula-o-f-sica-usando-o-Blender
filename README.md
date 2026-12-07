@@ -73,7 +73,7 @@ python 03_CODIGO/python/simulacao_numerica.py
 
 **Blender** (3.x, 4.x ou 5.x):
 
-- **cenas prontas:** abra um arquivo de `04_CENAS_BLENDER/` e aperte a barra de espaço (Play). Se nada se mexer na primeira vez, aperte Esc e dê Play de novo. No tanque de água (`04_CENAS_BLENDER/francisco/`), a água é calculada enquanto toca: a primeira vez é mais lenta;
+- **cenas prontas:** abra um arquivo de `04_CENAS_BLENDER/` e aperte a barra de espaço (Play) com o mouse sobre a janela 3D. A física já vem gravada (*bake*) dentro dos arquivos, então toca na hora. Para mudar algum valor e simular de novo, use *Propriedades da Cena › Ambiente para corpos rígidos › Cache › Excluir todos os Bakes*. O tanque de água (`04_CENAS_BLENDER/francisco/`) calcula a água enquanto toca: a primeira vez é mais lenta;
 - **gerar pelo código:** aba *Scripting* › *Abrir* › um arquivo de `03_CODIGO/blender/` › *Executar script*. Cada script cria uma cena nova, sem apagar a que estava aberta;
 - **pelo terminal**, simulando e imprimindo os resultados:
 
