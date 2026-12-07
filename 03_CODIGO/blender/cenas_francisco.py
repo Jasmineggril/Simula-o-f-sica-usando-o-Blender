@@ -80,11 +80,12 @@ def cena_nova(nome, limpar):
         for s in list(bpy.data.scenes):
             if s != cena:
                 bpy.data.scenes.remove(s)
-        for col in (bpy.data.objects, bpy.data.meshes, bpy.data.materials, bpy.data.lights,
-                    bpy.data.cameras, bpy.data.worlds, bpy.data.actions, bpy.data.images):
+        # apaga tudo o que sobrou das cenas anteriores (assim os nomes não ganham ".001")
+        for col in (bpy.data.objects, bpy.data.collections, bpy.data.meshes, bpy.data.materials,
+                    bpy.data.lights, bpy.data.cameras, bpy.data.worlds, bpy.data.actions,
+                    bpy.data.images):
             for item in list(col):
-                if item.users == 0:
-                    col.remove(item)
+                col.remove(item)
     elif antiga:
         bpy.data.scenes.remove(antiga)
     cena.render.fps = FPS
