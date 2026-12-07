@@ -10,7 +10,7 @@ Ideias originais de Francisco Daniel Bento dos Santos:
   3. tanque de água: uma torneira enche um tanque com obstáculos (Mantaflow).
 
 O que foi corrigido em relação às cenas originais
-  • escala real: bola de 21,7 cm e 7 kg, pinos de 38,1 cm e 1,5 kg, pista de 18,29 m
+  • escala real: bola de 21,7 cm (massa em BOLA_MASSA: 0,5 kg, pedida pelo professor), pinos de 38,1 cm e 1,5 kg, pista de 18,29 m
     até o pino da frente (medidas da USBC);
   • 10 pinos em triângulo, como no boliche de verdade;
   • fosso e paredes no fim da pista, para a bola e os pinos não caírem no vazio;
@@ -20,7 +20,7 @@ O que foi corrigido em relação às cenas originais
 Como usar
   1. Blender › Arquivo › Novo › Geral.
   2. Aba Scripting › Abrir › este arquivo › Executar script (Alt+P).
-  3. O script monta as três cenas, testa cada uma (resultados em
+  3. O script monta as cenas da lista CENAS (abaixo), testa cada uma (resultados em
      03_CODIGO/resultados/) e salva os .blend em 04_CENAS_BLENDER/francisco/.
   Se o arquivo aberto já tiver sido salvo antes, o script só cria as cenas
   como cenas novas, sem salvar nada e sem apagar o que estava aberto.
@@ -39,7 +39,9 @@ G = 9.81
 FPS = 24
 
 # Medidas de boliche (USBC)
-BOLA_RAIO, BOLA_MASSA = 0.1085, 7.0
+# Bola: raio 10,85 cm. Massa pedida pelo professor: 0,5 kg (o Francisco usava 7,0 kg,
+# como uma bola de boliche de verdade). Mude AQUI: o valor vale para as duas cenas de boliche.
+BOLA_RAIO, BOLA_MASSA = 0.1085, 0.5
 PINO_ALTURA, PINO_MASSA = 0.381, 1.5
 PINO_ESPACO = 0.305                    # 12 polegadas entre centros
 PINO_1_X = 18.29                       # 60 pés da linha de falta (x = 0)
@@ -47,7 +49,10 @@ PISTA_LARGURA = 1.054
 PISTA_FIM_X = 19.20
 BOLSO_Y = 0.065                        # mira entre os pinos 1 e 3
 
-CENAS = ["rampa", "lancamento", "tanque"]
+# Quais cenas o script refaz. O tanque de água não usa a bola, então fica de fora;
+# para refazê-lo também, use CENAS = ["tanque", "rampa", "lancamento"].
+# O script sempre termina mostrando o boliche com script (o último da lista).
+CENAS = ["rampa", "lancamento"]
 
 
 # ============================ utilidades =====================================
@@ -323,7 +328,7 @@ def nova_bola(cena, centro):
     azul = material("Bola", (0.05, 0.22, 0.75), rugosidade=0.15)
     bola = esfera("Bola", cena, centro, BOLA_RAIO, azul)
     # valores do script do Francisco
-    corpo_rigido(cena, bola, "ACTIVE", massa=7.0, atrito=0.15, restituicao=0.05, forma="SPHERE")
+    corpo_rigido(cena, bola, "ACTIVE", massa=BOLA_MASSA, atrito=0.15, restituicao=0.05, forma="SPHERE")
     return bola
 
 
@@ -354,7 +359,7 @@ def camera_que_segue(cena, bola, pos=(-2.6, -0.55, 1.25), alvo=(3.0, 0, 0.15), x
 def lancamento_francisco(cena, obj, empurrao=1.4):
     """Trecho ORIGINAL do Francisco (só o empurrão de 3 m virou `empurrao`, em escala real)."""
     rb = obj.rigid_body
-    rb.mass = 7.0
+    rb.mass = BOLA_MASSA          # no original: 7.0
     rb.collision_shape = 'SPHERE'
     rb.friction = 0.15
     rb.restitution = 0.05
@@ -589,29 +594,63 @@ def principal():
     def res(nome):
         return os.path.join(resultados, nome) if resultados else None
 
-    if "rampa" in CENAS:
-        cena, bola, pinos, q = cena_rampa(salvar_arquivos)
-        if salvar_arquivos:
-            salvar(os.path.join(saida, "boliche_rampa_francisco.blend"))
-        testar_boliche(cena, bola, pinos, q, res("francisco_boliche_rampa.txt"))
-        if salvar_arquivos:
-            gravar_fisica(cena)
-            salvar(os.path.join(saida, "boliche_rampa_francisco.blend"))
-    if "lancamento" in CENAS:
-        cena, bola, pinos, q = cena_lancamento(salvar_arquivos)
-        if salvar_arquivos:
-            salvar(os.path.join(saida, "boliche_lancamento_script_francisco.blend"))
-        testar_boliche(cena, bola, pinos, q, res("francisco_boliche_lancamento.txt"))
-        if salvar_arquivos:
-            gravar_fisica(cena)
-            salvar(os.path.join(saida, "boliche_lancamento_script_francisco.blend"))
-    if "tanque" in CENAS:
+    def arq(nome):
+        return os.path.join(saida, nome) if saida else None
+
+    # Cada tarefa monta, testa e grava uma cena; devolve o arquivo a salvar.
+    def fazer_tanque():
         cena, dom, q = cena_tanque(salvar_arquivos, saida)
-        if salvar_arquivos:
-            salvar(os.path.join(saida, "tanque_agua_fluido_francisco.blend"))
-            testar_tanque(cena, dom, 90, res("francisco_tanque_agua.txt"))
-            salvar(os.path.join(saida, "tanque_agua_fluido_francisco.blend"))
-    print("Pronto.")
+        if not salvar_arquivos:
+            return None
+        salvar(arq("tanque_agua_fluido_francisco.blend"))   # o cache do tanque precisa do arquivo salvo
+        testar_tanque(cena, dom, 90, res("francisco_tanque_agua.txt"))
+        return arq("tanque_agua_fluido_francisco.blend")
+
+    def fazer_boliche(montar, nome_blend, nome_txt):
+        cena, bola, pinos, q = montar(salvar_arquivos)
+        testar_boliche(cena, bola, pinos, q, res(nome_txt))
+        if not salvar_arquivos:
+            return None
+        gravar_fisica(cena)
+        return arq(nome_blend)
+
+    tarefas = []
+    if "tanque" in CENAS:
+        tarefas.append(fazer_tanque)
+    if "rampa" in CENAS:
+        tarefas.append(lambda: fazer_boliche(cena_rampa, "boliche_rampa_francisco.blend",
+                                             "francisco_boliche_rampa.txt"))
+    if "lancamento" in CENAS:
+        tarefas.append(lambda: fazer_boliche(cena_lancamento, "boliche_lancamento_script_francisco.blend",
+                                             "francisco_boliche_lancamento.txt"))
+
+    janela = bpy.context.window
+    if bpy.app.background or janela is None:
+        for t in tarefas:
+            caminho = t()
+            if caminho:
+                salvar(caminho)
+        print("Pronto.")
+        return
+
+    # Na interface, cada cena é feita num "passo" separado: assim o Blender tem tempo de
+    # trocar para a aba Layout antes de salvar, e o arquivo abre na aba certa.
+    pendente = []
+
+    def passo():
+        with bpy.context.temp_override(window=janela, screen=janela.screen):
+            if pendente:
+                salvar(pendente.pop())
+            if not tarefas:
+                print("Pronto.")
+                return None
+            caminho = tarefas.pop(0)()
+            vista_da_camera()
+            if caminho:
+                pendente.append(caminho)
+        return 0.5
+
+    bpy.app.timers.register(passo, first_interval=0.1)
 
 
 principal()

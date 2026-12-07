@@ -93,8 +93,8 @@ blender --background --python 03_CODIGO/blender/blender_carrossel.py -- --simula
 | Balanço (L = 1,8 m) | T = 2,69 s | 2,70 s (15°) e 2,76 s (35°): quase isócrono |
 | Escorregador (26,6°, μ = 0,3) | a = 1,76 m/s², desce em 1,6 s | a caixa desce sozinha (tg θ = 0,5 > μ) |
 | Boliche (rampa de 1,65 m) | v ≈ 4,8 m/s no pé da rampa | a bola rola pela pista e derruba vários pinos |
-| Boliche com rampa (Francisco) | queda livre + rampa de 2,5 m: energia potencial → cinética | chega à pista a 5,6 m/s, atinge os pinos a 3,6 m/s; 5 de 10 pinos |
-| Boliche com script (Francisco) | bola empurrada 1,4 m em 4 quadros, depois livre (1ª lei) | sai a 8,4 m/s, atinge os pinos a 5,2 m/s; strike (10 de 10) |
+| Boliche com rampa (Francisco) | queda livre + rampa de 2,5 m: energia potencial → cinética; bola de 0,5 kg | chega à pista a 5,6 m/s e aos pinos a 3,6 m/s; 3 de 10 pinos |
+| Boliche com script (Francisco) | bola de 0,5 kg empurrada 1,4 m em 4 quadros, depois livre (1ª lei) | sai a 8,4 m/s e chega aos pinos a 6,0 m/s; 4 de 10 pinos |
 | Tanque de água (Francisco) | fluido Mantaflow, resolução 56, 150 quadros, cache *Replay* | a água aparece desde o quadro 15 e enche o tanque, sem precisar de Bake |
 
 ## Créditos e participação dos integrantes

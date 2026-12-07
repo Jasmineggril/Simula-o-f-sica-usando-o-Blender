@@ -107,12 +107,12 @@ Na cena do carrossel (`03_CODIGO/blender/blender_carrossel.py`), com ω = 2 rad/
 
 ### 5.5 Cenas de Francisco (boliche e fluido)
 
-As ideias de Francisco foram refeitas em escala real pelo script `03_CODIGO/blender/cenas_francisco.py`: bola de 21,7 cm e 7 kg, 10 pinos de 1,5 kg e pino 1 a 18,29 m da linha de falta. O script testou cada cena no Blender 5.3 e contou como caído todo pino inclinado mais de 45°.
-- **Boliche com rampa.** A bola é solta a 2,9 m, cai sobre uma rampa curva, chega à pista a 5,6 m/s e atinge os pinos a 3,6 m/s. Derruba 5 de 10.
-- **Boliche com script.** A bola é empurrada por animação 1,4 m em 4 quadros (8,4 m/s) e fica livre no quadro 6. Ela mantém a velocidade, como diz a 1ª lei de Newton, perdendo só o que o atrito tira, e atinge os pinos a 5,2 m/s: strike, 10 de 10.
+As ideias de Francisco foram refeitas em escala real pelo script `03_CODIGO/blender/cenas_francisco.py`: bola de 21,7 cm e 0,5 kg (massa pedida pelo professor; o Francisco usava 7 kg), 10 pinos de 1,5 kg e pino 1 a 18,29 m da linha de falta. O script testou cada cena no Blender 5.3 e contou como caído todo pino inclinado mais de 45°.
+- **Boliche com rampa.** A bola é solta a 2,9 m, cai sobre uma rampa curva, chega à pista a 5,6 m/s e aos pinos a 3,6 m/s. Derruba 3 de 10.
+- **Boliche com script.** A bola é empurrada por animação 1,4 m em 4 quadros (8,4 m/s) e fica livre no quadro 6. Ela mantém a velocidade, como diz a 1ª lei de Newton, perdendo só o que o atrito tira, e chega aos pinos a 6,0 m/s. Derruba 4 de 10.
 - **Tanque de água (Mantaflow, resolução 56, cache *Replay*).** A água aparece desde o quadro 15 e enche o tanque, sem precisar de *bake*.
 
-A comparação entre as duas cenas de boliche confirma a análise de energia e momento: a bola mais rápida transfere mais momento e derruba todos os pinos.
+A troca da massa (7 kg → 0,5 kg) não mudou as velocidades antes do choque, como prevê a 2ª lei (a aceleração causada pelo atrito e pela gravidade não depende da massa). Mudou o resultado do choque: com 7 kg a bola do script fazia strike e a da rampa derrubava 5 pinos; com 0,5 kg, o momento linear cai 14 vezes (de 42 para 3,0 kg·m/s), e elas derrubam 4 e 3 pinos.
 
 ## 6. Discussão
 
