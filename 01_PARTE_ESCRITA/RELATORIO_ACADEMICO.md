@@ -105,6 +105,15 @@ Pela conservação da energia, a bola solta a h ≈ 1,65 m chegaria à pista com
 
 Na cena do carrossel (`03_CODIGO/blender/blender_carrossel.py`), com ω = 2 rad/s e μ = 0,4, o passageiro a 1,8 m do centro escorregou para fora da plataforma, enquanto o passageiro a 0,6 m permaneceu no lugar, como prevê a condição ω²r ≤ μg (raio máximo de 0,98 m).
 
+### 5.5 Cenas de Francisco (boliche e fluido)
+
+As três cenas de Francisco (`04_CENAS_BLENDER/francisco/`) foram testadas no Blender 5.3 com um script que acompanha a bola e conta como caído todo pino inclinado mais de 45°.
+- **Boliche com rampa.** A bola cai de 15 m, desce a rampa, chega à pista por volta do quadro 60 e derruba os 6 pinos.
+- **Boliche com script.** A bola é empurrada por animação nos quadros 1 a 5 e, a partir do quadro 6, fica livre. Ela mantém a velocidade, como diz a 1ª lei de Newton: segue a cerca de 11 m/s e derruba 5 de 6 pinos.
+- **Tanque de água (Mantaflow, resolução 100, 250 quadros).** Funciona quando a simulação já calculada está na mesma pasta do arquivo. Sem ela, a água não aparece, o que confirma a importância do *bake*.
+
+Como a bola tem 2 m de diâmetro, essas cenas servem para mostrar o comportamento, mas não para comparar números com um boliche real.
+
 ## 6. Discussão
 
 A redução do erro na mesma proporção de Δt (Tabela 5.1, gráfico log-log com inclinação 1) confirma que o método de Euler é de primeira ordem. Isso explica por que o Blender divide cada quadro em subpassos: com 60 quadros/s e 20 subpassos, o passo interno é de 1/1200 s, comparável ao melhor caso testado. A diferença de 23 % causada pelo arrasto mostra que as fórmulas ideais servem bem para entender o fenômeno, mas não para prever com precisão o movimento de objetos leves ou rápidos no ar.
@@ -124,8 +133,8 @@ Os quatro artefatos desenvolvidos mostram o caminho completo de um estudo comput
 | Integrante | Contribuições registradas | Parte na apresentação |
 |---|---|---|
 | Estevão Souza Araújo | apresentação | abertura, o Blender, Física no Blender e parque de diversões (≈ 20 min) |
-| Francisco Daniel Bento dos Santos | estrutura e design originais dos slides, primeiros slides sobre o Blender e os filmes, imagem de capa do parque e GIF do boliche | leis de Newton, queda livre e lançamento oblíquo com o simulador (≈ 17 min) |
-| Jasmine de Sá Araujo | pesquisa complementar de fontes, organização da entrega e repositório no GitHub | colisões, boliche no Blender, métodos numéricos, código e resultados (≈ 17 min) |
+| Francisco Daniel Bento dos Santos | estrutura e design originais dos slides, primeiros slides sobre o Blender e os filmes, imagem de capa do parque, GIF do boliche e as cenas do Blender `boliche_rampa`, `boliche_lancamento_script` (com script em Python) e `tanque_agua_fluido` | leis de Newton, queda livre e lançamento oblíquo com o simulador (≈ 17 min) |
+| Jasmine de Sá Araujo | pesquisa complementar de fontes, organização da entrega, testes das cenas e repositório no GitHub | colisões, boliche no Blender, métodos numéricos, código e resultados (≈ 17 min) |
 
 Limites, síntese e perguntas ficam com os três (≈ 6 min).
 

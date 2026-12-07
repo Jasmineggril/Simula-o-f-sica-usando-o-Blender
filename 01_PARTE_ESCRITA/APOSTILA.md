@@ -104,6 +104,7 @@ Todo o código está no repositório e roda sem instalação, exceto o script do
 | `03_CODIGO/blender/blender_parque.py` | monta um parque de diversões com três brinquedos físicos: gira-gira (ω = 2,6 rad/s, passageiro da borda escorrega), balanço (pêndulo θ″ = −(g/L)·sen θ integrado por Euler; amplitudes de 15° e 35° dão T = 2,70 s e 2,76 s, contra 2,69 s da fórmula) e escorregador (26,6°, μ = 0,3: a = 1,76 m/s², desce em 1,6 s) | Blender › Scripting › Executar script; pronto em `04_CENAS_BLENDER/parque.blend` |
 | `03_CODIGO/blender/blender_carrossel.py` | gira o carrossel do parque modelado ou cria uma demonstração: dois passageiros (r = 0,6 m e 1,8 m) sobre uma plataforma a 2 rad/s; só o da borda escorrega, porque ω²r > μg | Blender › Scripting › Run Script (com o carrossel selecionado ou sem nada selecionado) |
 | `03_CODIGO/blender/blender_boliche.py` | cena de boliche com medidas oficiais: pista, bola e 10 pinos como corpos rígidos; conta os pinos derrubados | Blender › Scripting › Run Script, ou `blender --background --python 03_CODIGO/blender/blender_boliche.py -- --simular` |
+| `03_CODIGO/blender/boliche_lancamento_francisco.py` (Francisco) | dá à bola 7 kg, atrito e restituição; empurra-a por animação e passa o controle para a física no quadro 6 | já vem dentro de `04_CENAS_BLENDER/francisco/boliche_lancamento_script_francisco.blend` (Alt+P) |
 
 ### 5.1 Cena de boliche no Blender
 
@@ -118,6 +119,20 @@ O script cria uma cena nova chamada *Boliche_Fisica*, sem apagar o que estava ab
 | simulação | 60 quadros/s, 20 subpassos, 20 iterações | — |
 
 A bola é solta em repouso no alto de uma rampa de 30°, a h ≈ 1,65 m de altura, e ganha velocidade só pela gravidade: a energia potencial m·g·h vira energia cinética. Se rolasse sem deslizar (esfera maciça), chegaria à pista com v = √(10gh/7) ≈ 4,8 m/s; se só deslizasse, com √(2gh) ≈ 5,7 m/s. No teste no Blender 5.3, a bola desceu a rampa em cerca de 1,3 s, rolou pela pista e derrubou vários pinos. Parte da energia se perde na quina entre a rampa e a pista e no atrito, por isso o impacto acontece um pouco depois do previsto. O que observar: quantos pinos caem e como o resultado muda ao alterar a altura da rampa, a massa da bola, o atrito ou a restituição (uma variável por vez). O pino é aproximado por um cilindro, então o número de pinos derrubados é um resultado da simulação, não uma previsão exata de um jogo real.
+
+### 5.2 Cenas de Francisco: boliche e tanque de água
+
+Francisco montou três cenas no Blender 3.0, que ficam em `04_CENAS_BLENDER/francisco/`. Todas foram testadas também no Blender 5.3. Um script mediu a posição da bola quadro a quadro e contou como caído todo pino inclinado mais de 45°.
+
+| Cena | Física envolvida | Resultado medido |
+|---|---|---|
+| `boliche_rampa_francisco.blend` | a bola cai de 15 m sobre uma rampa (malha com colisão *Mesh*) e chega à pista; energia potencial → cinética → colisões | chega à pista por volta do quadro 60; derruba os 6 pinos |
+| `boliche_lancamento_script_francisco.blend` | a bola é animada (cinemática) e empurrada 3 m entre os quadros 1 e 5; no quadro 6 o Bullet assume e ela segue com a velocidade que tinha (1ª lei de Newton) | rola a ≈ 11 m/s e derruba 5 de 6 pinos |
+| `tanque_agua_fluido_francisco.blend` | fluido Mantaflow: domínio com resolução 100, uma entrada de líquido (*Flow*/Inflow) e cinco obstáculos (*Effectors*), 250 quadros | o tanque enche e a água contorna os obstáculos; a simulação já calculada (≈ 560 MB) precisa ficar na mesma pasta do `.blend` |
+
+O script do lançamento (`03_CODIGO/blender/boliche_lancamento_francisco.py`) define a bola com 7 kg, colisão esférica, atrito 0,15 e restituição 0,05. Depois liga e desliga o modo *Animado* (`rigid_body.kinematic`) com quadros-chave. Essa passagem de animação para física é a forma mais simples de dar velocidade inicial a um corpo rígido no Blender, que não tem um campo de "velocidade inicial".
+
+Nessas cenas, a bola tem 2 m de diâmetro e há só 6 pinos. A física é a mesma de um boliche real, mas os números de velocidade não podem ser comparados diretamente com uma pista de verdade. O tanque de água mostra a §4.1 na prática: sem o *bake*, a água não aparece.
 
 ## 6. Resultados obtidos com `simulacao_numerica.py`
 
@@ -165,8 +180,8 @@ O momento se conserva em todos os casos. O coeficiente de restituição só muda
 | Integrante | Contribuições registradas | Parte na apresentação |
 |---|---|---|
 | Estevão Souza Araújo | apresentação | abertura, o Blender, Física no Blender e parque de diversões (≈ 20 min) |
-| Francisco Daniel Bento dos Santos | estrutura e design originais dos slides, primeiros slides sobre o Blender e os filmes, imagem de capa do parque e GIF do boliche | leis de Newton, queda livre e lançamento oblíquo com o simulador (≈ 17 min) |
-| Jasmine de Sá Araujo | pesquisa complementar de fontes, organização da entrega e repositório no GitHub | colisões, boliche no Blender, métodos numéricos, código e resultados (≈ 17 min) |
+| Francisco Daniel Bento dos Santos | estrutura e design originais dos slides, primeiros slides sobre o Blender e os filmes, imagem de capa do parque, GIF do boliche e as cenas do Blender `boliche_rampa`, `boliche_lancamento_script` (com script em Python) e `tanque_agua_fluido` | leis de Newton, queda livre e lançamento oblíquo com o simulador (≈ 17 min) |
+| Jasmine de Sá Araujo | pesquisa complementar de fontes, organização da entrega, testes das cenas e repositório no GitHub | colisões, boliche no Blender, métodos numéricos, código e resultados (≈ 17 min) |
 
 Limites, síntese e perguntas ficam com os três (≈ 6 min).
 

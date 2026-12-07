@@ -1,0 +1,8 @@
+# cache de fluido do Mantaflow (≈ 560 MB) — fica só no computador
+04_CENAS_BLENDER/francisco/config/
+04_CENAS_BLENDER/francisco/data/
+04_CENAS_BLENDER/francisco/mesh/
+04_CENAS_BLENDER/francisco/guiding/
+04_CENAS_BLENDER/francisco/noise/
+04_CENAS_BLENDER/francisco/particles/
+*.blend1

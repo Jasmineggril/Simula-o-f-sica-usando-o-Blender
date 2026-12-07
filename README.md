@@ -34,12 +34,18 @@ O seminário mostra como os conceitos da mecânica clássica (leis de Newton, qu
 │   ├── blender/blender_parque.py      parque de diversões com gira-gira, balanço e escorregador
 │   ├── blender/blender_carrossel.py   gira-gira com passageiros (atrito × força centrípeta)
 │   ├── blender/blender_boliche.py     rampa, bola e 10 pinos (energia e colisões)
+│   ├── blender/boliche_lancamento_francisco.py  lançamento da bola: animação → física (Francisco)
 │   └── resultados/                    tabelas CSV e gráfico gerados pela simulação numérica
 │
 └── 04_CENAS_BLENDER/               cenas prontas, geradas pelos scripts (Blender 5.3)
     ├── parque.blend
     ├── carrossel.blend
-    └── boliche.blend
+    ├── boliche.blend
+    └── francisco/                  cenas de Francisco (Blender 3.0, testadas no 5.3)
+        ├── boliche_rampa_francisco.blend
+        ├── boliche_lancamento_script_francisco.blend
+        ├── tanque_agua_fluido_francisco.blend   simulação de líquido (Mantaflow)
+        └── LEIA-ME.md               resultados dos testes e como abrir o tanque de água
 ```
 
 ## Atendimento às instruções do seminário
@@ -48,7 +54,7 @@ O seminário mostra como os conceitos da mecânica clássica (leis de Newton, qu
 |---|---|
 | Apresentação instrutiva, com bom nível de detalhamento | 19 slides com teoria, exemplos numéricos e demonstrações ao vivo; apostila com deduções, exemplos resolvidos, tabelas de resultados e perguntas para discussão |
 | Trabalhar os conceitos | Leis de Newton, queda livre, lançamento oblíquo, momento linear, impulso, restituição, energia, movimento circular, pêndulo, plano inclinado e integração numérica (slides 5–13; apostila §2–4; relatório §3) |
-| Trabalhar as aplicações | 2 simuladores web, 1 simulação numérica em Python e 3 cenas físicas no Blender, todas com resultados comparados à teoria (slides 14–17; apostila §5–6; relatório §4–6) |
+| Trabalhar as aplicações | 2 simuladores web, 1 simulação numérica em Python e 6 cenas físicas no Blender (corpos rígidos e fluido), todas com resultados comparados à teoria (slides 14–17; apostila §5–6; relatório §4–6) |
 | Disponibilizar o código em repositório | Todo o código está neste repositório, em `02_APRESENTACAO/js/` e `03_CODIGO/` |
 | Duração de 1 hora (±10 min) | Roteiro cronometrado de 60 minutos (`01_PARTE_ESCRITA/ROTEIRO_APRESENTACAO.pdf`) |
 | Início às 9h | Primeira apresentação do dia, às 9h00 |
@@ -67,7 +73,7 @@ python 03_CODIGO/python/simulacao_numerica.py
 
 **Blender** (3.x, 4.x ou 5.x):
 
-- **cenas prontas:** abra um arquivo de `04_CENAS_BLENDER/` e aperte a barra de espaço (Play). Se nada se mexer na primeira vez, aperte Esc e dê Play de novo;
+- **cenas prontas:** abra um arquivo de `04_CENAS_BLENDER/` e aperte a barra de espaço (Play). Se nada se mexer na primeira vez, aperte Esc e dê Play de novo. O tanque de água de `04_CENAS_BLENDER/francisco/` só mostra a água com as pastas `config`, `data` e `mesh` ao lado do arquivo (veja o `LEIA-ME.md` dessa pasta);
 - **gerar pelo código:** aba *Scripting* › *Abrir* › um arquivo de `03_CODIGO/blender/` › *Executar script*. Cada script cria uma cena nova, sem apagar a que estava aberta;
 - **pelo terminal**, simulando e imprimindo os resultados:
 
@@ -87,14 +93,17 @@ blender --background --python 03_CODIGO/blender/blender_carrossel.py -- --simula
 | Balanço (L = 1,8 m) | T = 2,69 s | 2,70 s (15°) e 2,76 s (35°): quase isócrono |
 | Escorregador (26,6°, μ = 0,3) | a = 1,76 m/s², desce em 1,6 s | a caixa desce sozinha (tg θ = 0,5 > μ) |
 | Boliche (rampa de 1,65 m) | v ≈ 4,8 m/s no pé da rampa | a bola rola pela pista e derruba vários pinos |
+| Boliche com rampa (Francisco) | queda de 15 m, energia potencial → cinética | strike: 6 de 6 pinos |
+| Boliche com script (Francisco) | bola empurrada 3 m em 4 quadros, depois livre (1ª lei) | sai a ≈ 11 m/s; 5 de 6 pinos |
+| Tanque de água (Francisco) | fluido Mantaflow, resolução 100, 250 quadros | o tanque enche e a água contorna os obstáculos (precisa da cache ao lado do `.blend`) |
 
 ## Créditos e participação dos integrantes
 
 | Integrante | Contribuições registradas | Parte na apresentação |
 |---|---|---|
 | Estevão Souza Araújo | apresentação | abertura, o Blender, Física no Blender e parque de diversões (≈ 20 min) |
-| Francisco Daniel Bento dos Santos | estrutura e design originais dos slides, primeiros slides sobre o Blender e os filmes, imagem de capa do parque e GIF do boliche | leis de Newton, queda livre e lançamento oblíquo com o simulador (≈ 17 min) |
-| Jasmine de Sá Araujo | pesquisa complementar de fontes, organização da entrega e repositório no GitHub | colisões, boliche no Blender, métodos numéricos, código e resultados (≈ 17 min) |
+| Francisco Daniel Bento dos Santos | estrutura e design originais dos slides, primeiros slides sobre o Blender e os filmes, imagem de capa do parque, GIF do boliche e as cenas `boliche_rampa`, `boliche_lancamento_script` (com script em Python) e `tanque_agua_fluido` | leis de Newton, queda livre e lançamento oblíquo com o simulador (≈ 17 min) |
+| Jasmine de Sá Araujo | pesquisa complementar de fontes, organização da entrega, testes das cenas e repositório no GitHub | colisões, boliche no Blender, métodos numéricos, código e resultados (≈ 17 min) |
 
 Limites, síntese e perguntas ficam com os três (≈ 6 min).
 

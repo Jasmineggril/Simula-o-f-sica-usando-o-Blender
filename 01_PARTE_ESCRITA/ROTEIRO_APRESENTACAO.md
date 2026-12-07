@@ -25,10 +25,12 @@ Apresentar o grupo e o objetivo: usar simulação para estudar Física. Diferenc
 **Pergunta à turma:** qual a diferença entre uma bola animada à mão e uma bola cujo movimento é calculado pela gravidade?
 
 ## 2. Física no Blender (6 min · slides 5–7) — Estevão
-Corpos ativos × passivos; gravidade (0, 0, −9,81) por ser Z o eixo vertical; tecido, fluidos e campos de força. Mencionar que tudo pode ser montado por Python.
+Corpos ativos × passivos; gravidade (0, 0, −9,81) por ser Z o eixo vertical; tecido, fluidos e campos de força. Mencionar que tudo pode ser montado por Python. **Demo (fluido):** abrir `04_CENAS_BLENDER/francisco/tanque_agua_fluido_francisco.blend` e dar Play (a água só aparece com as pastas `config`, `data` e `mesh` ao lado do arquivo).
 
 ## 3. Newton e queda livre (8 min · slides 8–9) — Francisco
 Três leis com os exemplos do boliche. Escrever no quadro: y = y₀ + v₀t − gt²/2. Exemplo: em 2 s, a queda é de 19,6 m.
+
+**Demo (1ª lei, cena do Francisco):** abrir `04_CENAS_BLENDER/francisco/boliche_lancamento_script_francisco.blend` e dar Play: a bola é empurrada até o quadro 5 e depois segue sozinha com a mesma velocidade.
 
 ## 4. Lançamento oblíquo (9 min · slide 10 + simulador) — Francisco
 Decompor v₀ e deduzir R = v₀²·sen(2θ)/g. **Demo:** abrir `02_APRESENTACAO/simulador.html` (link no slide 14); com 20 m/s e 45°, mostrar R = 40,77 m. Mudar para 10 m/s (R cai para 10,19 m: um quarto). Variar θ para mostrar que 30° e 60° têm o mesmo alcance.
